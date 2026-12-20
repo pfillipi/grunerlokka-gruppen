@@ -1,19 +1,58 @@
 @import "tailwindcss";
 
-@theme {
-  --color-paper: #faf7f2;
-  --color-sand: #f1eadf;
-  --color-ink: #1d2540;
-  --color-ink-soft: #4a5270;
-  --color-accent: #b4532a;
-  --color-accent-dark: #8f3f1d;
-  --color-gold: #c79a3b;
-  --color-line: #e3d9c8;
+:root {
+  color-scheme: light dark;
+  --paper: #faf7f2;
+  --sand: #f1eadf;
+  --card: #fffdf9;
+  --ink: #1d2540;
+  --ink-soft: #4a5270;
+  --accent: #b4532a;
+  --accent-dark: #8f3f1d;
+  --gold: #c79a3b;
+  --line: #e3d9c8;
+  /* Dark blue panels, the same in day and night mode */
+  --deep: #1d2540;
+  --on-deep: #faf7f2;
+}
+
+/* Night mode follows the visitor's system setting automatically. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12162a;
+    --sand: #1b2038;
+    --card: #181d33;
+    --ink: #ece6da;
+    --ink-soft: #b4b1c2;
+    --accent: #e48a60;
+    --accent-dark: #f2a883;
+    --gold: #d9b36b;
+    --line: #2d3452;
+    --deep: #222a4b;
+    --on-deep: #f5f0e6;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
 
   --font-sans:
-    var(--font-inter), "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+    var(--font-inter), "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans SC", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR",
+    "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-serif:
-    var(--font-fraunces), "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+    var(--font-fraunces), "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Songti SC",
+    "Noto Serif SC", "AppleMyungjo", "Noto Serif KR", "Noto Serif Devanagari", Georgia, serif;
 }
 
 html {
@@ -21,14 +60,14 @@ html {
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-gold);
+  outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
 
@@ -47,4 +86,9 @@ body {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Extra letter spacing breaks up Devanagari and looks odd in CJK, so turn it off there. */
+html:is(:lang(hi), :lang(ja), :lang(zh), :lang(ko)) [class*="tracking-"] {
+  letter-spacing: normal;
 }

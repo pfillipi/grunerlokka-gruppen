@@ -14,11 +14,15 @@ export function MeetingCard({
   t: Dictionary;
 }) {
   const description = pick(meeting.description, locale);
+  const title = pick(meeting.title, locale);
   const kind = t.meetings.types[meeting.kind ?? "other"];
+  const venue = pick(meeting.venue, locale);
   return (
-    <article className="border-line flex flex-col rounded-2xl border bg-white/70 p-6">
-      <p className="text-accent text-sm font-medium tracking-wide uppercase">{kind}</p>
-      <h3 className="mt-2 font-serif text-xl font-semibold">{pick(meeting.title, locale)}</h3>
+    <article className="border-line bg-card flex flex-col rounded-2xl border p-6">
+      {kind !== title && (
+        <p className="text-accent mb-2 text-sm font-medium tracking-wide uppercase">{kind}</p>
+      )}
+      <h3 className="font-serif text-xl font-semibold">{title}</h3>
       <p className="text-ink-soft mt-3">
         <time dateTime={meeting.start} className="inline-block first-letter:uppercase">
           {formatDateTime(meeting.start, locale)}
@@ -35,8 +39,23 @@ export function MeetingCard({
         </div>
       )}
       <p className="mt-auto pt-5 text-sm">
-        {meeting.publicVenue ? (
-          <span>📍 {meeting.publicVenue}</span>
+        {venue ? (
+          <span>
+            <span aria-hidden>📍 </span>
+            {venue}
+            {meeting.address && (
+              <>
+                {", "}
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meeting.address)}`}
+                  className="hover:text-accent underline underline-offset-4"
+                  rel="noopener"
+                >
+                  {meeting.address}
+                </a>
+              </>
+            )}
+          </span>
         ) : (
           <>
             <span className="text-ink-soft">{t.meetings.whereOnRequest} · </span>
