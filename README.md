@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Grünerløkka-gruppen
 
-## Getting Started
+Nettstedet til Grünerløkka-gruppen: møter, nyheter for medlemmer, en hyllest til Daisaku Ikeda og en tidslinje over livet hans – på norsk, engelsk, portugisisk, japansk og spansk.
 
-First, run the development server:
+Bygget med Next.js 16 (App Router, statisk generert med Cache Components), Tailwind CSS og Sanity som redigeringsverktøy.
+
+## Sider
+
+| Side       | Adresse                       | Innhold fra                             |
+| ---------- | ----------------------------- | --------------------------------------- |
+| Forside    | `/no`                         | Sanity (møter, nyheter) + tekst i koden |
+| Møter      | `/no/meetings`                | Sanity                                  |
+| Nyheter    | `/no/news`, `/no/news/<slug>` | Sanity                                  |
+| Hyllest    | `/no/ikeda`                   | `src/content/tribute.ts`                |
+| Tidslinje  | `/no/ikeda/timeline`          | `src/content/timeline.ts`               |
+| Kontakt    | `/no/contact`                 | Skjema som sender e-post via Resend     |
+| Personvern | `/no/privacy`                 | `src/i18n/dictionaries.ts`              |
+| Redigering | `/studio`                     | Sanity Studio (ikke indeksert)          |
+
+Bytt `no` med `en`, `pt`, `ja` eller `es` for de andre språkene. Besøkende som går til `/` sendes til språket nettleseren deres foretrekker.
+
+## Kom i gang lokalt
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Uten Sanity-prosjekt viser siden eksempelinnhold, så du kan se hvordan den ser ut.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Koble til Sanity
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Lag et gratis prosjekt på https://www.sanity.io/manage (velg datasett `development` og senere `production`).
+2. Legg prosjekt-ID-en i `.env.local` som `NEXT_PUBLIC_SANITY_PROJECT_ID`.
+3. Under **API → CORS origins** i Sanity, legg til `http://localhost:3000` og adressen(e) til nettstedet, med «Allow credentials».
+4. Åpne `/studio`, logg inn og skriv møter og nyheter. Endringer vises på nettstedet innen 5 minutter.
 
-## Learn More
+Bare norsk tekst er påkrevd. Mangler en oversettelse, vises den norske teksten.
 
-To learn more about Next.js, take a look at the following resources:
+## Kontaktskjema
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Skjemaet lagrer ingenting selv; det sender en e-post via [Resend](https://resend.com). Opprett et domene i EU-regionen, og sett `RESEND_API_KEY`, `CONTACT_TO_EMAIL` og `CONTACT_FROM_EMAIL`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Miljøer
 
-## Deploy on Vercel
+Som i alle prosjektene: `development` → `preview` → `main`, med egne variabler per miljø i Vercel og eget Sanity-datasett. Bare produksjon indekseres av søkemotorer (se `src/app/robots.ts`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## SEO
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Statisk HTML for alle sider, unik tittel og beskrivelse per side og språk
+- `hreflang` og kanoniske adresser, `sitemap.xml` og `robots.txt`
+- Strukturerte data (schema.org): Organization, WebSite, Event (møter), Article/NewsArticle og Person (Daisaku Ikeda)
+- Delingsbilde (Open Graph) generert per språk

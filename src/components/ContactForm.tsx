@@ -1,0 +1,90 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState } from "react";
+import { sendContactMessage, type ContactState } from "@/app/[lang]/contact/actions";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+
+const field =
+  "mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none focus:border-ink focus-visible:outline-none focus:ring-2 focus:ring-gold/60";
+
+export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary["contact"] }) {
+  const [state, action, pending] = useActionState<ContactState, FormData>(sendContactMessage, {
+    status: "idle",
+  });
+
+  if (state.status === "success") {
+    return (
+      <p role="status" className="bg-sand rounded-2xl p-6 text-lg">
+        {t.success}
+      </p>
+    );
+  }
+
+  return (
+    <form action={action} className="grid gap-5" noValidate={false}>
+      <input type="hidden" name="lang" value={locale} />
+      {/* Honeypot for spam bots, hidden from people and screen readers */}
+      <div aria-hidden className="absolute -left-[9999px]">
+        <label>
+          Website <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
+      <label className="block">
+        <span className="font-medium">{t.name}</span>
+        <input name="name" required autoComplete="name" maxLength={200} className={field} />
+      </label>
+      <label className="block">
+        <span className="font-medium">{t.email}</span>
+        <input
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          maxLength={200}
+          className={field}
+        />
+      </label>
+      <label className="block">
+        <span className="font-medium">{t.message}</span>
+        <textarea name="message" required rows={6} maxLength={5000} className={field} />
+      </label>
+      <label className="flex items-start gap-3">
+        <input
+          name="consent"
+          type="checkbox"
+          required
+          className="accent-ink mt-1 h-5 w-5 shrink-0"
+        />
+        <span className="text-[0.95rem] leading-relaxed">
+          {t.consent}{" "}
+          <Link
+            href={`/${locale}/privacy`}
+            className="hover:text-accent underline underline-offset-4"
+          >
+            {t.privacyLink}
+          </Link>
+        </span>
+      </label>
+
+      {(state.status === "invalid" || state.status === "error") && (
+        <p
+          role="alert"
+          className="border-accent/40 bg-accent/5 text-accent-dark rounded-xl border px-4 py-3"
+        >
+          {state.status === "invalid" ? t.invalid : t.error}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={pending}
+        className="bg-ink text-paper hover:bg-accent rounded-full px-6 py-3.5 font-medium transition-colors disabled:opacity-60 sm:justify-self-start"
+      >
+        {pending ? t.sending : t.send}
+      </button>
+    </form>
+  );
+}
