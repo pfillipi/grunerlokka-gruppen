@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { timeline } from "../content/timeline";
 
 const languages = [
   { id: "no", title: "Norsk" },
@@ -157,4 +158,46 @@ const post = defineType({
   preview: { select: { title: "title.no", subtitle: "publishedAt" } },
 });
 
-export const schemaTypes = [localeString, localeText, meeting, post];
+/** A photo shown next to one event on the Daisaku Ikeda timeline. */
+const timelinePhoto = defineType({
+  name: "timelinePhoto",
+  title: "Foto til tidslinjen",
+  type: "document",
+  fields: [
+    defineField({
+      name: "entry",
+      title: "Hendelse",
+      type: "string",
+      description: "Hvilken hendelse på tidslinjen bildet hører til.",
+      options: {
+        list: timeline.map((e) => ({ title: `${e.date} – ${e.text.no}`, value: e.id })),
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "image",
+      title: "Bilde",
+      type: "image",
+      options: { hotspot: true },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "alt",
+      title: "Bildetekst",
+      type: "localeString",
+      description: "Beskriv hva bildet viser. Brukes av skjermlesere og Google.",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "credit",
+      title: "Fotograf / kilde",
+      type: "string",
+      description:
+        "Hvem som eier bildet. Bruk bare bilder dere har lov til å publisere, f.eks. egne bilder eller bilder med tillatelse.",
+      validation: (rule) => rule.required(),
+    }),
+  ],
+  preview: { select: { title: "entry", subtitle: "credit", media: "image" } },
+});
+
+export const schemaTypes = [localeString, localeText, meeting, post, timelinePhoto];
