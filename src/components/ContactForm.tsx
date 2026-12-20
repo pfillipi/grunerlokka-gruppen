@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 const field =
-  "mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none focus:border-ink focus-visible:outline-none focus:ring-2 focus:ring-gold/60";
+  "mt-1.5 w-full rounded-xl border border-line bg-card px-4 py-3 text-base outline-none focus:border-ink focus-visible:outline-none focus:ring-2 focus:ring-gold/60";
 
 export function ContactForm({ locale, t }: { locale: Locale; t: Dictionary["contact"] }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContactMessage, {

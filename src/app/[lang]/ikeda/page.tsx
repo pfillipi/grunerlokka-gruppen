@@ -88,12 +88,12 @@ export default async function TributePage({ params }: PageProps<"/[lang]/ikeda">
           </section>
         ))}
 
-        <div className="bg-ink text-paper mt-14 rounded-2xl p-8">
+        <div className="bg-deep text-on-deep mt-14 rounded-2xl p-8">
           <p className="font-serif text-2xl">{t.ikeda.timelineTitle}</p>
-          <p className="text-paper/80 mt-2">{t.ikeda.timelineIntro}</p>
+          <p className="text-on-deep/80 mt-2">{t.ikeda.timelineIntro}</p>
           <Link
             href={`/${lang}/ikeda/timeline`}
-            className="bg-paper text-ink hover:bg-gold mt-6 inline-block rounded-full px-6 py-3 font-medium"
+            className="bg-on-deep text-deep hover:bg-gold mt-6 inline-block rounded-full px-6 py-3 font-medium"
           >
             {t.ikeda.toTimeline} →
           </Link>

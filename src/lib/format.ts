@@ -54,11 +54,24 @@ export function formatDecade(decade: number, locale: Locale) {
   switch (locale) {
     case "no":
       return `${decade}-tallet`;
+    case "sv":
+      return `${decade}-talet`;
+    case "de":
+      return `${decade}er`;
     case "ja":
+    case "zh":
       return `${decade}年代`;
+    case "ko":
+      return `${decade}년대`;
+    case "hi":
+      return `${decade} का दशक`;
     case "pt":
     case "es":
       return `Década de ${decade}`;
+    case "fr":
+      return `Années ${decade}`;
+    case "it":
+      return `Anni ${decade}`;
     default:
       return `${decade}s`;
   }

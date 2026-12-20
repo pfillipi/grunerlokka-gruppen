@@ -1,0 +1,147 @@
+import type { Dictionary } from "./no";
+
+const pt: Dictionary = {
+  siteName: "Grupo Grünerløkka",
+  siteTagline: "Budismo Nichiren da Soka Gakkai – Grünerløkka, Oslo",
+  siteDescription:
+    "O Grupo Grünerløkka é uma comunidade local em Oslo que pratica o Budismo Nichiren da Soka Gakkai. Aqui você encontra as reuniões, notícias para os membros, uma homenagem a Daisaku Ikeda e a linha do tempo da sua vida.",
+  skipToContent: "Pular para o conteúdo",
+  menu: "Menu",
+  close: "Fechar",
+  language: "Idioma",
+  nav: {
+    home: "Início",
+    meetings: "Reuniões",
+    news: "Notícias",
+    ikeda: "Daisaku Ikeda",
+    tribute: "Homenagem",
+    timeline: "Linha do tempo",
+    contact: "Contato",
+    privacy: "Privacidade",
+  },
+  home: {
+    eyebrow: "Grünerløkka · Oslo",
+    title: "Uma comunidade de esperança, diálogo e crescimento humano",
+    lead: "Somos um grupo local em Oslo que pratica o Budismo Nichiren da Soka Gakkai. Nos reunimos para recitar juntos, estudar e encorajar uns aos outros – e todos os curiosos são muito bem-vindos.",
+    ctaMeetings: "Ver as próximas reuniões",
+    ctaContact: "Entre em contato",
+    upcoming: "Próximas reuniões",
+    allMeetings: "Todas as reuniões",
+    latestNews: "Últimas notícias",
+    allNews: "Todas as notícias",
+    ikedaTitle: "Daisaku Ikeda (1928–2023)",
+    ikedaText:
+      "Filósofo budista, construtor da paz, educador e poeta. Leia nossa homenagem e acompanhe sua vida ano a ano na linha do tempo.",
+    readTribute: "Ler a homenagem",
+    seeTimeline: "Ver a linha do tempo",
+    welcomeTitle: "Primeira vez?",
+    welcomeText:
+      "Você não precisa saber nada antes de vir a uma reunião. Mande uma mensagem e diremos onde e quando nos encontramos – será um prazer receber você.",
+  },
+  meetings: {
+    title: "Reuniões",
+    description:
+      "Próximas reuniões do Grupo Grünerløkka: recitação de daimoku, gongyo, reuniões de palestra e de estudo em Oslo.",
+    intro:
+      "A maioria das nossas reuniões acontece na sede da SGI da Noruega, Christian Krohgs gate 34, Oslo. Não publicamos endereços de reuniões em casas particulares – entre em contato e enviaremos os detalhes.",
+    none: "Não há reuniões publicadas no momento. Entre em contato e daremos notícias.",
+    whereOnRequest: "Local informado mediante contato",
+    askForAddress: "Pedir o endereço",
+    hq: "Sede da SGI da Noruega",
+    regularTitle: "Reuniões regulares",
+    weekly: "Toda quarta-feira",
+    monthly: "Primeiro domingo de cada mês",
+    from: "A partir de",
+    types: {
+      discussion: "Reunião de palestra",
+      study: "Reunião de estudo",
+      chanting: "Recitação de daimoku",
+      gongyo: "Gongyo",
+      youth: "Reunião de jovens",
+      other: "Reunião",
+    },
+  },
+  news: {
+    title: "Notícias",
+    description: "Notícias e encorajamento para membros e amigos do Grupo Grünerløkka.",
+    intro: "Novidades, encorajamento e informações práticas para membros e amigos.",
+    none: "Ainda não há notícias.",
+    readMore: "Leia mais",
+    back: "Voltar às notícias",
+  },
+  ikeda: {
+    tributeTitle: "Daisaku Ikeda – uma homenagem",
+    tributeDescription:
+      "Uma homenagem a Daisaku Ikeda (1928–2023): filósofo budista, construtor da paz, educador e poeta, e presidente da Soka Gakkai Internacional.",
+    timelineTitle: "Daisaku Ikeda – linha do tempo",
+    timelineDescription:
+      "A vida de Daisaku Ikeda de 1928 a 2023: o encontro com Josei Toda, a fundação da SGI, as propostas de paz à ONU, as escolas Soka e os diálogos com líderes mundiais.",
+    timelineIntro:
+      "Os principais acontecimentos da vida de Daisaku Ikeda, da infância em Tóquio até seu falecimento em 2023.",
+    filterAll: "Todas as décadas",
+    source: "Fonte das datas e acontecimentos:",
+    sourceName: "site oficial de Daisaku Ikeda",
+    toTimeline: "Ir para a linha do tempo",
+    personalEvents: "Acontecimentos pessoais",
+    parallelEvents: "Paralelamente na Soka Gakkai e no mundo",
+    photo: "Foto",
+    toTribute: "Ler a homenagem",
+  },
+  contact: {
+    title: "Contato",
+    description:
+      "Fale com o Grupo Grünerløkka em Oslo – pergunte sobre reuniões, endereço ou o budismo.",
+    intro:
+      "Tem alguma dúvida, quer vir a uma reunião ou precisa do endereço? Escreva para nós e responderemos o quanto antes.",
+    name: "Nome",
+    email: "E-mail",
+    message: "Mensagem",
+    consent:
+      "Concordo que o Grupo Grünerløkka use os dados que envio para me responder. Entendo que minha mensagem pode revelar meu interesse pelo budismo.",
+    privacyLink: "Leia a política de privacidade",
+    send: "Enviar mensagem",
+    sending: "Enviando …",
+    success: "Obrigado! Sua mensagem foi enviada e responderemos por e-mail.",
+    error: "Algo deu errado. Tente de novo ou escreva diretamente para nosso e-mail.",
+    invalid: "Preencha nome, um e-mail válido e a mensagem, e marque o consentimento.",
+    orEmail: "Você também pode escrever diretamente para",
+  },
+  privacy: {
+    title: "Privacidade",
+    description: "Como o Grupo Grünerløkka trata dados pessoais.",
+    updated: "Última atualização",
+    sections: [
+      {
+        h: "Quem é o responsável",
+        p: "O Grupo Grünerløkka é responsável pelos dados tratados neste site. Você pode falar conosco pelo formulário de contato ou pelo e-mail no rodapé da página.",
+      },
+      {
+        h: "O que coletamos",
+        p: "Este site não usa cookies de rastreamento nem ferramentas de análise. Coletamos apenas o que você mesmo escreve no formulário de contato: nome, e-mail e mensagem.",
+      },
+      {
+        h: "Por que, e com qual base legal",
+        p: "Usamos os dados apenas para responder a você. Como entrar em contato com uma comunidade budista pode revelar convicções, tratamos os dados com base no seu consentimento explícito (RGPD art. 6(1)(a) e art. 9(2)(a)).",
+      },
+      {
+        h: "Por quanto tempo, e quem tem acesso",
+        p: "A mensagem é enviada por e-mail às pessoas de contato do grupo, por meio de um serviço com acordo de tratamento de dados e armazenamento na UE. Apagamos a mensagem quando o assunto termina, no máximo após 12 meses. Nunca compartilhamos os dados com terceiros.",
+      },
+      {
+        h: "Seus direitos",
+        p: "Você pode pedir acesso, correção ou exclusão dos seus dados, e retirar o consentimento, a qualquer momento. Basta escrever para nós. Você também pode reclamar à autoridade norueguesa de proteção de dados (Datatilsynet).",
+      },
+    ],
+  },
+  footer: {
+    about: "Uma comunidade local em Oslo que pratica o Budismo Nichiren da Soka Gakkai.",
+    note: "Este é o site de um grupo local.",
+  },
+  notFound: {
+    title: "Página não encontrada",
+    text: "Esta página não existe ou foi movida.",
+    back: "Ir para o início",
+  },
+};
+
+export default pt;

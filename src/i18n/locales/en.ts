@@ -1,0 +1,148 @@
+import type { Dictionary } from "./no";
+
+const en: Dictionary = {
+  siteName: "Grünerløkka Group",
+  siteTagline: "Nichiren Buddhism of the Soka Gakkai – Grünerløkka, Oslo",
+  siteDescription:
+    "The Grünerløkka Group is a local community in Oslo practising the Nichiren Buddhism of the Soka Gakkai. Find our meetings, news for members, a tribute to Daisaku Ikeda and a timeline of his life.",
+  skipToContent: "Skip to content",
+  menu: "Menu",
+  close: "Close",
+  language: "Language",
+  nav: {
+    home: "Home",
+    meetings: "Meetings",
+    news: "News",
+    ikeda: "Daisaku Ikeda",
+    tribute: "A tribute",
+    timeline: "Timeline",
+    contact: "Contact",
+    privacy: "Privacy",
+  },
+  home: {
+    eyebrow: "Grünerløkka · Oslo",
+    title: "A community of hope, dialogue and human growth",
+    lead: "We are a local group in Oslo practising the Nichiren Buddhism of the Soka Gakkai. We meet to chant together, study and encourage one another – and anyone who is curious is warmly welcome.",
+    ctaMeetings: "See upcoming meetings",
+    ctaContact: "Get in touch",
+    upcoming: "Upcoming meetings",
+    allMeetings: "All meetings",
+    latestNews: "Latest news",
+    allNews: "All news",
+    ikedaTitle: "Daisaku Ikeda (1928–2023)",
+    ikedaText:
+      "Buddhist philosopher, peacebuilder, educator and poet. Read our tribute, and follow his life year by year on the timeline.",
+    readTribute: "Read the tribute",
+    seeTimeline: "See the timeline",
+    welcomeTitle: "New here?",
+    welcomeText:
+      "You don't need to know anything beforehand to come to a meeting. Send us a message and we'll tell you where and when we meet, and welcome you.",
+  },
+  meetings: {
+    title: "Meetings",
+    description:
+      "Upcoming meetings of the Grünerløkka Group: chanting, gongyo, discussion and study meetings in Oslo.",
+    intro:
+      "Most of our meetings are at the SGI Norway headquarters, Christian Krohgs gate 34, Oslo. We don't publish the addresses of meetings in private homes – get in touch and we'll send you the details.",
+    none: "No meetings are posted right now. Get in touch and we'll let you know.",
+    whereOnRequest: "Location on request",
+    askForAddress: "Ask for the address",
+    hq: "SGI Norway headquarters",
+    regularTitle: "Regular meetings",
+    weekly: "Every Wednesday",
+    monthly: "First Sunday of every month",
+    from: "From",
+    types: {
+      discussion: "Discussion meeting",
+      study: "Study meeting",
+      chanting: "Chanting",
+      gongyo: "Gongyo",
+      youth: "Youth meeting",
+      other: "Meeting",
+    },
+  },
+  news: {
+    title: "News",
+    description: "News and encouragement for members and friends of the Grünerløkka Group.",
+    intro: "Updates, encouragement and practical information for members and friends.",
+    none: "No news yet.",
+    readMore: "Read more",
+    back: "Back to news",
+  },
+  ikeda: {
+    tributeTitle: "Daisaku Ikeda – a tribute",
+    tributeDescription:
+      "A tribute to Daisaku Ikeda (1928–2023): Buddhist philosopher, peacebuilder, educator and poet, and president of the Soka Gakkai International.",
+    timelineTitle: "Daisaku Ikeda – timeline",
+    timelineDescription:
+      "Daisaku Ikeda's life from 1928 to 2023: meeting Josei Toda, founding the SGI, his peace proposals to the UN, the Soka schools and his dialogues with world leaders.",
+    timelineIntro:
+      "The key events of Daisaku Ikeda's life, from his childhood in Tokyo to his death in 2023.",
+    filterAll: "All decades",
+    source: "Source for dates and events:",
+    sourceName: "Daisaku Ikeda's official website",
+    toTimeline: "Go to the timeline",
+    personalEvents: "Personal events",
+    parallelEvents: "Parallel Soka Gakkai and world events",
+    photo: "Photo",
+    toTribute: "Read the tribute",
+  },
+  contact: {
+    title: "Contact",
+    description:
+      "Contact the Grünerløkka Group in Oslo – ask about meetings, the address or Buddhism.",
+    intro:
+      "Have a question, want to come to a meeting, or need the address? Write to us and we'll reply as soon as we can.",
+    name: "Name",
+    email: "Email",
+    message: "Message",
+    consent:
+      "I agree that the Grünerløkka Group may use the details I send to reply to me. I understand that my message may reveal my interest in Buddhism.",
+    privacyLink: "Read the privacy policy",
+    send: "Send message",
+    sending: "Sending …",
+    success: "Thank you! Your message has been sent, and we'll reply by email.",
+    error: "Something went wrong. Please try again, or email us directly.",
+    invalid:
+      "Please enter your name, a valid email address and a message, and tick the consent box.",
+    orEmail: "You can also write directly to",
+  },
+  privacy: {
+    title: "Privacy",
+    description: "How the Grünerløkka Group handles personal data.",
+    updated: "Last updated",
+    sections: [
+      {
+        h: "Who is responsible",
+        p: "The Grünerløkka Group is responsible for the data processed on this website. You can reach us through the contact form or at the email address at the bottom of the page.",
+      },
+      {
+        h: "What we collect",
+        p: "This website uses no tracking cookies and no analytics. The only data we collect is what you write in the contact form yourself: name, email address and message.",
+      },
+      {
+        h: "Why, and on what basis",
+        p: "We use the data only to reply to you. Because contacting a Buddhist community may reveal beliefs, we process it based on your explicit consent (GDPR art. 6(1)(a) and art. 9(2)(a)).",
+      },
+      {
+        h: "How long, and who sees it",
+        p: "Your message is sent as an email to the group's contact people through an email service with a data processing agreement and storage in the EU. We delete it when the matter is closed, and after 12 months at the latest. We never share it with anyone else.",
+      },
+      {
+        h: "Your rights",
+        p: "You can ask to see, correct or delete your data, and withdraw your consent, at any time. Write to us and we'll take care of it. You can also complain to the Norwegian Data Protection Authority (Datatilsynet).",
+      },
+    ],
+  },
+  footer: {
+    about: "A local community in Oslo practising the Nichiren Buddhism of the Soka Gakkai.",
+    note: "This is a local group's website.",
+  },
+  notFound: {
+    title: "Page not found",
+    text: "This page doesn't exist, or it has moved.",
+    back: "Go to the home page",
+  },
+};
+
+export default en;

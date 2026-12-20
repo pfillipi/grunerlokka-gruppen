@@ -119,24 +119,24 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       {/* Ikeda feature */}
       <section aria-labelledby="ikeda" className="mx-auto mt-20 max-w-6xl px-5">
-        <div className="bg-ink text-paper grid overflow-hidden rounded-3xl md:grid-cols-5">
+        <div className="bg-deep text-on-deep grid overflow-hidden rounded-3xl md:grid-cols-5">
           <div className="p-8 sm:p-12 md:col-span-3">
             <h2 id="ikeda" className="font-serif text-3xl font-semibold sm:text-4xl">
               {t.home.ikedaTitle}
             </h2>
-            <p className="text-paper/80 mt-4 max-w-xl text-lg leading-relaxed">
+            <p className="text-on-deep/80 mt-4 max-w-xl text-lg leading-relaxed">
               {t.home.ikedaText}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={`/${lang}/ikeda`}
-                className="bg-paper text-ink hover:bg-gold rounded-full px-6 py-3.5 text-center font-medium"
+                className="bg-on-deep text-deep hover:bg-gold rounded-full px-6 py-3.5 text-center font-medium"
               >
                 {t.home.readTribute}
               </Link>
               <Link
                 href={`/${lang}/ikeda/timeline`}
-                className="border-paper/30 hover:bg-paper/10 rounded-full border px-6 py-3.5 text-center font-medium"
+                className="border-on-deep/30 hover:bg-on-deep/10 rounded-full border px-6 py-3.5 text-center font-medium"
               >
                 {t.home.seeTimeline}
               </Link>
@@ -147,7 +147,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             className="relative hidden items-center justify-center md:col-span-2 md:flex"
           >
             <span className="text-gold/80 font-serif text-[9rem] leading-none">1928</span>
-            <span className="text-paper/30 absolute bottom-10 font-serif text-5xl">2023</span>
+            <span className="text-on-deep/30 absolute bottom-10 font-serif text-5xl">2023</span>
           </div>
         </div>
       </section>
