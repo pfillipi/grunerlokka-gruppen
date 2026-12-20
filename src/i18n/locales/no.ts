@@ -100,7 +100,7 @@ const no = {
     send: "Send melding",
     sending: "Sender …",
     success: "Takk! Meldingen er sendt, og vi svarer deg på e-post.",
-    error: "Noe gikk galt. Prøv igjen, eller skriv direkte til oss på e-post.",
+    error: "Noe gikk galt, og meldingen ble ikke sendt. Prøv igjen litt senere.",
     invalid: "Fyll ut navn, en gyldig e-postadresse og en melding, og kryss av for samtykke.",
     orEmail: "Du kan også skrive direkte til",
   },
@@ -111,7 +111,7 @@ const no = {
     sections: [
       {
         h: "Hvem er ansvarlig",
-        p: "Grünerløkka-gruppen er ansvarlig for opplysningene som behandles på dette nettstedet. Du når oss via kontaktskjemaet eller på e-postadressen nederst på siden.",
+        p: "Grünerløkka-gruppen er ansvarlig for opplysningene som behandles på dette nettstedet. Du når oss via kontaktskjemaet.",
       },
       {
         h: "Hva vi samler inn",
@@ -123,7 +123,7 @@ const no = {
       },
       {
         h: "Hvor lenge, og hvem som ser dem",
-        p: "Meldingen sendes som e-post til gruppens kontaktpersoner via en e-posttjeneste med databehandleravtale og lagring i EU. Vi sletter henvendelsen når saken er avsluttet, og senest etter 12 måneder. Vi deler aldri opplysningene med andre.",
+        p: "Meldingen sendes gjennom e-posttjenesten Resend til en Gmail-innboks som en av gruppens kontaktpersoner har. Gmail drives av Google, og opplysningene kan derfor lagres utenfor EU/EØS. Bare kontaktpersonen leser meldingene. Vi sletter henvendelsen når saken er avsluttet, og senest etter 12 måneder. Vi deler aldri opplysningene med andre.",
       },
       {
         h: "Dine rettigheter",

@@ -102,7 +102,7 @@ const pt: Dictionary = {
     send: "Enviar mensagem",
     sending: "Enviando …",
     success: "Obrigado! Sua mensagem foi enviada e responderemos por e-mail.",
-    error: "Algo deu errado. Tente de novo ou escreva diretamente para nosso e-mail.",
+    error: "Algo deu errado e sua mensagem não foi enviada. Tente de novo um pouco mais tarde.",
     invalid: "Preencha nome, um e-mail válido e a mensagem, e marque o consentimento.",
     orEmail: "Você também pode escrever diretamente para",
   },
@@ -113,7 +113,7 @@ const pt: Dictionary = {
     sections: [
       {
         h: "Quem é o responsável",
-        p: "O Grupo Grünerløkka é responsável pelos dados tratados neste site. Você pode falar conosco pelo formulário de contato ou pelo e-mail no rodapé da página.",
+        p: "O Grupo Grünerløkka é responsável pelos dados tratados neste site. Você pode falar conosco pelo formulário de contato.",
       },
       {
         h: "O que coletamos",
@@ -125,7 +125,7 @@ const pt: Dictionary = {
       },
       {
         h: "Por quanto tempo, e quem tem acesso",
-        p: "A mensagem é enviada por e-mail às pessoas de contato do grupo, por meio de um serviço com acordo de tratamento de dados e armazenamento na UE. Apagamos a mensagem quando o assunto termina, no máximo após 12 meses. Nunca compartilhamos os dados com terceiros.",
+        p: "Sua mensagem é enviada pelo serviço de e-mail Resend para uma caixa de entrada do Gmail de uma das pessoas de contato do grupo. O Gmail é operado pelo Google, por isso os dados podem ser armazenados fora da UE/EEE. Só essa pessoa de contato lê as mensagens. Apagamos a mensagem quando o assunto estiver resolvido e, no máximo, após 12 meses. Nunca compartilhamos os dados com ninguém.",
       },
       {
         h: "Seus direitos",
