@@ -16,6 +16,15 @@ export type Meeting = {
   publicVenue?: string;
 };
 
+export type TimelinePhoto = {
+  entry: string;
+  alt: Localized;
+  credit: string;
+  url: string;
+  width: number;
+  height: number;
+};
+
 export type Post = {
   _id: string;
   title: Localized;
@@ -55,6 +64,15 @@ function cacheForAWhile() {
   cacheTag("sanity");
 }
 
+const timelinePhotosQuery = defineQuery(
+  `*[_type == "timelinePhoto" && defined(image.asset)]{
+    entry, alt, credit,
+    "url": image.asset->url,
+    "width": image.asset->metadata.dimensions.width,
+    "height": image.asset->metadata.dimensions.height
+  }`,
+);
+
 async function query<T>(groq: string, params: Record<string, unknown>, fallback: T): Promise<T> {
   if (!client) return fallback;
   try {
@@ -81,6 +99,14 @@ export async function getPost(slug: string) {
   "use cache";
   cacheForAWhile();
   return query<Post | null>(postQuery, { slug }, examplePosts.find((p) => p.slug === slug) ?? null);
+}
+
+/** Photos for the timeline, keyed by timeline entry id. */
+export async function getTimelinePhotos(): Promise<Record<string, TimelinePhoto>> {
+  "use cache";
+  cacheForAWhile();
+  const photos = await query<TimelinePhoto[]>(timelinePhotosQuery, {}, []);
+  return Object.fromEntries(photos.map((p) => [p.entry, p]));
 }
 
 // ---------------------------------------------------------------------------
