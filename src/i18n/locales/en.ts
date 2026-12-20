@@ -102,7 +102,7 @@ const en: Dictionary = {
     send: "Send message",
     sending: "Sending …",
     success: "Thank you! Your message has been sent, and we'll reply by email.",
-    error: "Something went wrong. Please try again, or email us directly.",
+    error: "Something went wrong and your message was not sent. Please try again a little later.",
     invalid:
       "Please enter your name, a valid email address and a message, and tick the consent box.",
     orEmail: "You can also write directly to",
@@ -114,7 +114,7 @@ const en: Dictionary = {
     sections: [
       {
         h: "Who is responsible",
-        p: "The Grünerløkka Group is responsible for the data processed on this website. You can reach us through the contact form or at the email address at the bottom of the page.",
+        p: "The Grünerløkka Group is responsible for the data processed on this site. You can reach us through the contact form.",
       },
       {
         h: "What we collect",
@@ -126,7 +126,7 @@ const en: Dictionary = {
       },
       {
         h: "How long, and who sees it",
-        p: "Your message is sent as an email to the group's contact people through an email service with a data processing agreement and storage in the EU. We delete it when the matter is closed, and after 12 months at the latest. We never share it with anyone else.",
+        p: "Your message is sent through the email service Resend to a Gmail inbox belonging to one of the group's contact people. Gmail is run by Google, so the data may be stored outside the EU/EEA. Only that contact person reads the messages. We delete them once the matter is closed, and at the latest after 12 months. We never share them with anyone.",
       },
       {
         h: "Your rights",

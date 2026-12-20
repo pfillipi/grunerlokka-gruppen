@@ -102,7 +102,7 @@ const it: Dictionary = {
     send: "Invia messaggio",
     sending: "Invio …",
     success: "Grazie! Il tuo messaggio è stato inviato e ti risponderemo via e-mail.",
-    error: "Qualcosa è andato storto. Riprova o scrivici direttamente via e-mail.",
+    error: "Qualcosa è andato storto e il messaggio non è stato inviato. Riprova tra un po'.",
     invalid:
       "Inserisci nome, un indirizzo e-mail valido e un messaggio, e seleziona la casella del consenso.",
     orEmail: "Puoi anche scrivere direttamente a",
@@ -114,7 +114,7 @@ const it: Dictionary = {
     sections: [
       {
         h: "Chi è il titolare",
-        p: "Il Gruppo Grünerløkka è titolare dei dati trattati su questo sito. Puoi contattarci tramite il modulo di contatto o all'indirizzo e-mail in fondo alla pagina.",
+        p: "Il Gruppo Grünerløkka è titolare dei dati trattati su questo sito. Puoi contattarci tramite il modulo di contatto.",
       },
       {
         h: "Cosa raccogliamo",
@@ -126,7 +126,7 @@ const it: Dictionary = {
       },
       {
         h: "Per quanto tempo, e chi li vede",
-        p: "Il tuo messaggio viene inviato via e-mail ai referenti del gruppo, tramite un servizio con accordo sul trattamento dei dati e conservazione nell'UE. Lo cancelliamo quando la richiesta è chiusa, e al più tardi dopo 12 mesi. Non lo condividiamo mai con altri.",
+        p: "Il tuo messaggio viene inviato tramite il servizio e-mail Resend a una casella Gmail di uno dei referenti del gruppo. Gmail è gestito da Google, quindi i dati possono essere conservati fuori dall'UE/SEE. Solo quel referente legge i messaggi. Li cancelliamo quando la richiesta è chiusa, e al più tardi dopo 12 mesi. Non li condividiamo mai con altri.",
       },
       {
         h: "I tuoi diritti",

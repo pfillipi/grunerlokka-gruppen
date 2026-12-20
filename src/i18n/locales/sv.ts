@@ -101,7 +101,7 @@ const sv: Dictionary = {
     send: "Skicka meddelande",
     sending: "Skickar …",
     success: "Tack! Meddelandet har skickats och vi svarar dig via e-post.",
-    error: "Något gick fel. Försök igen eller skriv direkt till oss via e-post.",
+    error: "Något gick fel och meddelandet skickades inte. Försök igen lite senare.",
     invalid:
       "Fyll i namn, en giltig e-postadress och ett meddelande, och kryssa i rutan för samtycke.",
     orEmail: "Du kan också skriva direkt till",
@@ -113,7 +113,7 @@ const sv: Dictionary = {
     sections: [
       {
         h: "Vem är ansvarig",
-        p: "Grünerløkka-gruppen är personuppgiftsansvarig för uppgifterna som behandlas på den här webbplatsen. Du når oss via kontaktformuläret eller på e-postadressen längst ned på sidan.",
+        p: "Grünerløkka-gruppen är personuppgiftsansvarig för uppgifterna som behandlas på den här webbplatsen. Du når oss via kontaktformuläret.",
       },
       {
         h: "Vad vi samlar in",
@@ -125,7 +125,7 @@ const sv: Dictionary = {
       },
       {
         h: "Hur länge, och vem som ser dem",
-        p: "Meddelandet skickas som e-post till gruppens kontaktpersoner via en e-posttjänst med personuppgiftsbiträdesavtal och lagring inom EU. Vi raderar det när ärendet är avslutat, senast efter 12 månader. Vi delar aldrig uppgifterna med andra.",
+        p: "Meddelandet skickas via e-posttjänsten Resend till en Gmail-inkorg som tillhör en av gruppens kontaktpersoner. Gmail drivs av Google, och uppgifterna kan därför lagras utanför EU/EES. Bara kontaktpersonen läser meddelandena. Vi raderar dem när ärendet är avslutat, senast efter 12 månader. Vi delar aldrig uppgifterna med andra.",
       },
       {
         h: "Dina rättigheter",

@@ -103,7 +103,7 @@ const de: Dictionary = {
     sending: "Wird gesendet …",
     success: "Vielen Dank! Ihre Nachricht wurde gesendet, wir antworten Ihnen per E-Mail.",
     error:
-      "Etwas ist schiefgelaufen. Versuchen Sie es erneut oder schreiben Sie uns direkt per E-Mail.",
+      "Etwas ist schiefgelaufen, die Nachricht wurde nicht gesendet. Bitte versuchen Sie es etwas später noch einmal.",
     invalid:
       "Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und eine Nachricht ein und setzen Sie das Häkchen für die Einwilligung.",
     orEmail: "Sie können auch direkt schreiben an",
@@ -115,7 +115,7 @@ const de: Dictionary = {
     sections: [
       {
         h: "Wer ist verantwortlich",
-        p: "Die Grünerløkka-Gruppe ist für die auf dieser Website verarbeiteten Daten verantwortlich. Sie erreichen uns über das Kontaktformular oder unter der E-Mail-Adresse unten auf der Seite.",
+        p: "Die Grünerløkka-Gruppe ist für die auf dieser Website verarbeiteten Daten verantwortlich. Sie erreichen uns über das Kontaktformular.",
       },
       {
         h: "Was wir erheben",
@@ -127,7 +127,7 @@ const de: Dictionary = {
       },
       {
         h: "Wie lange, und wer sie sieht",
-        p: "Ihre Nachricht wird per E-Mail an die Kontaktpersonen der Gruppe gesendet, über einen E-Mail-Dienst mit Auftragsverarbeitungsvertrag und Speicherung in der EU. Wir löschen sie, sobald die Anfrage erledigt ist, spätestens nach 12 Monaten. Wir geben sie nie an andere weiter.",
+        p: "Ihre Nachricht wird über den E-Mail-Dienst Resend an ein Gmail-Postfach einer Kontaktperson der Gruppe gesendet. Gmail wird von Google betrieben, daher können die Daten außerhalb der EU/des EWR gespeichert werden. Nur diese Kontaktperson liest die Nachrichten. Wir löschen sie, sobald die Anfrage erledigt ist, spätestens nach 12 Monaten. Wir geben sie nie an andere weiter.",
       },
       {
         h: "Ihre Rechte",
