@@ -3,18 +3,23 @@ import { cacheLife, cacheTag } from "next/cache";
 import { createClient, defineQuery } from "next-sanity";
 import { apiVersion, dataset, isSanityConfigured, projectId } from "@/sanity/env";
 import type { Locale } from "@/i18n/config";
+import { upcomingScheduledMeetings, type MeetingKind } from "@/content/meetings";
 
 type Localized = Partial<Record<Locale, string>>;
 
 export type Meeting = {
   _id: string;
   title: Localized;
-  kind?: "discussion" | "study" | "gongyo" | "youth" | "other";
+  kind?: MeetingKind;
   start: string;
   end?: string;
   description?: Localized;
-  publicVenue?: string;
+  /** Name of a public venue. Meetings in private homes have none. */
+  venue?: Localized;
+  address?: string;
 };
+
+type SanityMeeting = Omit<Meeting, "venue" | "address"> & { publicVenue?: string };
 
 export type TimelinePhoto = {
   entry: string;
@@ -86,7 +91,15 @@ async function query<T>(groq: string, params: Record<string, unknown>, fallback:
 export async function getUpcomingMeetings(limit = 50) {
   "use cache";
   cacheForAWhile();
-  return query<Meeting[]>(upcomingMeetingsQuery, { limit }, exampleMeetings().slice(0, limit));
+  const now = new Date();
+  const fromSanity = await query<SanityMeeting[]>(upcomingMeetingsQuery, { limit }, []);
+  const extra: Meeting[] = fromSanity.map(({ publicVenue, ...m }) => ({
+    ...m,
+    venue: publicVenue ? { no: publicVenue } : undefined,
+  }));
+  return [...upcomingScheduledMeetings(now), ...extra]
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .slice(0, limit);
 }
 
 export async function getPosts(limit = 50) {
@@ -110,71 +123,8 @@ export async function getTimelinePhotos(): Promise<Record<string, TimelinePhoto>
 }
 
 // ---------------------------------------------------------------------------
-// Example content, shown only until a Sanity project is connected.
+// Example news, shown only until a Sanity project is connected.
 // ---------------------------------------------------------------------------
-
-function nextWeekday(weekday: number, hour: number, weeksAhead = 0) {
-  const d = new Date();
-  d.setDate(d.getDate() + ((weekday - d.getDay() + 7) % 7 || 7) + weeksAhead * 7);
-  d.setHours(hour, 0, 0, 0);
-  return d.toISOString();
-}
-
-function exampleMeetings(): Meeting[] {
-  const meetings: Meeting[] = [
-    {
-      _id: "example-1",
-      kind: "discussion",
-      start: nextWeekday(3, 19),
-      title: {
-        no: "Samtalemøte",
-        en: "Discussion meeting",
-        pt: "Reunião de palestra",
-        ja: "座談会",
-        es: "Reunión de diálogo",
-      },
-      description: {
-        no: "Vi messer sammen, deler erfaringer og snakker om et tema fra buddhismen. Nye er hjertelig velkommen.",
-        en: "We chant together, share experiences and talk about a Buddhist theme. Newcomers are warmly welcome.",
-        pt: "Recitamos juntos, compartilhamos experiências e conversamos sobre um tema budista. Novos amigos são muito bem-vindos.",
-        ja: "ともに唱題し、体験を語り合い、仏法のテーマについて語り合います。初めての方も大歓迎です。",
-        es: "Entonamos juntos, compartimos experiencias y conversamos sobre un tema budista. Las personas nuevas son bienvenidas.",
-      },
-    },
-    {
-      _id: "example-2",
-      kind: "study",
-      start: nextWeekday(0, 17, 1),
-      title: {
-        no: "Studiemøte",
-        en: "Study meeting",
-        pt: "Reunião de estudo",
-        ja: "勉強会",
-        es: "Reunión de estudio",
-      },
-      description: {
-        no: "Vi leser og drøfter et av Nichirens brev sammen.",
-        en: "We read and discuss one of Nichiren's letters together.",
-        pt: "Lemos e discutimos juntos uma das cartas de Nichiren.",
-        ja: "日蓮大聖人の御書をともに拝読し、語り合います。",
-        es: "Leemos y comentamos juntos una de las cartas de Nichiren.",
-      },
-    },
-    {
-      _id: "example-3",
-      kind: "gongyo",
-      start: nextWeekday(6, 10, 1),
-      title: {
-        no: "Felles messing",
-        en: "Chanting together",
-        pt: "Recitação conjunta",
-        ja: "唱題会",
-        es: "Entonación conjunta",
-      },
-    },
-  ];
-  return meetings.sort((a, b) => a.start.localeCompare(b.start));
-}
 
 const examplePosts: Post[] = [
   {
@@ -189,8 +139,8 @@ const examplePosts: Post[] = [
       es: "Bienvenidos a nuestro nuevo sitio web",
     },
     excerpt: {
-      no: "Her finner du møter, nyheter og en hyllest til Daisaku Ikeda – på fem språk.",
-      en: "Here you'll find meetings, news and a tribute to Daisaku Ikeda – in five languages.",
+      no: "Her finner du møter, nyheter og en hyllest til Daisaku Ikeda – på tolv språk.",
+      en: "Here you'll find meetings, news and a tribute to Daisaku Ikeda – in twelve languages.",
       pt: "Aqui você encontra reuniões, notícias e uma homenagem a Daisaku Ikeda – em cinco idiomas.",
       ja: "会合の案内、お知らせ、池田大作への追悼を5つの言語でお届けします。",
       es: "Aquí encontrarás reuniones, noticias y un homenaje a Daisaku Ikeda, en cinco idiomas.",

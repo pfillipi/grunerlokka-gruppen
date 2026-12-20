@@ -1,15 +1,10 @@
 import { defineField, defineType } from "sanity";
 import { timeline } from "../content/timeline";
+import { localeNames, locales } from "../i18n/config";
 
-const languages = [
-  { id: "no", title: "Norsk" },
-  { id: "en", title: "English" },
-  { id: "pt", title: "Português" },
-  { id: "ja", title: "日本語" },
-  { id: "es", title: "Español" },
-];
+const languages = locales.map((id) => ({ id, title: localeNames[id] }));
 
-/** A short text in all five languages. Norwegian is required; the rest fall back to Norwegian. */
+/** A short text in every language. Norwegian is required; missing translations fall back to English, then Norwegian. */
 const localeString = defineType({
   name: "localeString",
   title: "Tekst på flere språk",
@@ -32,7 +27,7 @@ const localeString = defineType({
   ),
 });
 
-/** A longer text in all five languages. Leave an empty line between paragraphs. */
+/** A longer text in every language. Leave an empty line between paragraphs. */
 const localeText = defineType({
   name: "localeText",
   title: "Lengre tekst på flere språk",
@@ -75,7 +70,8 @@ const meeting = defineType({
         list: [
           { title: "Samtalemøte", value: "discussion" },
           { title: "Studiemøte", value: "study" },
-          { title: "Felles messing", value: "gongyo" },
+          { title: "Sjant", value: "chanting" },
+          { title: "Gongyo", value: "gongyo" },
           { title: "Ungdomsmøte", value: "youth" },
           { title: "Annet", value: "other" },
         ],
@@ -95,7 +91,7 @@ const meeting = defineType({
       title: "Offentlig sted (valgfritt)",
       type: "string",
       description:
-        "Fyll ut bare hvis møtet er på et offentlig sted, f.eks. et bibliotek eller et kulturhus. La feltet stå tomt for møter i private hjem – da står det «Sted oppgis ved henvendelse».",
+        "Fyll ut bare hvis møtet er på et offentlig sted, f.eks. SGI-Norges hovedkvarter eller et bibliotek. La feltet stå tomt for møter i private hjem – da står det «Sted oppgis ved henvendelse».",
     }),
   ],
   orderings: [{ title: "Dato", name: "startAsc", by: [{ field: "start", direction: "asc" }] }],

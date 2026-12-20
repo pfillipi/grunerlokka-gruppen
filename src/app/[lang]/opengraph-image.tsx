@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { defaultLocale, hasLocale } from "@/i18n/config";
+import { hasLocale, nonLatinLocales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export const alt = "Grünerløkka";
@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  const t = getDictionary(hasLocale(lang) && lang !== "ja" ? lang : defaultLocale);
+  const t = getDictionary(hasLocale(lang) && !nonLatinLocales.includes(lang) ? lang : "en");
   return new ImageResponse(
     <div
       style={{
