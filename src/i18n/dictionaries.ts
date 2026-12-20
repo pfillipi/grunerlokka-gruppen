@@ -76,6 +76,9 @@ const no = {
     source: "Kilde for dato og hendelser:",
     sourceName: "Daisaku Ikedas offisielle nettsted",
     toTimeline: "Gå til tidslinjen",
+    personalEvents: "Personlige hendelser",
+    parallelEvents: "Samtidig i Soka Gakkai og verden",
+    photo: "Foto",
     toTribute: "Les hyllesten",
   },
   contact: {
@@ -213,6 +216,9 @@ const en: Dictionary = {
     source: "Source for dates and events:",
     sourceName: "Daisaku Ikeda's official website",
     toTimeline: "Go to the timeline",
+    personalEvents: "Personal events",
+    parallelEvents: "Parallel Soka Gakkai and world events",
+    photo: "Photo",
     toTribute: "Read the tribute",
   },
   contact: {
@@ -349,6 +355,9 @@ const pt: Dictionary = {
     source: "Fonte das datas e acontecimentos:",
     sourceName: "site oficial de Daisaku Ikeda",
     toTimeline: "Ir para a linha do tempo",
+    personalEvents: "Acontecimentos pessoais",
+    parallelEvents: "Paralelamente na Soka Gakkai e no mundo",
+    photo: "Foto",
     toTribute: "Ler a homenagem",
   },
   contact: {
@@ -482,6 +491,9 @@ const ja: Dictionary = {
     source: "日付と出来事の出典：",
     sourceName: "池田大作公式サイト",
     toTimeline: "年譜へ",
+    personalEvents: "個人の出来事",
+    parallelEvents: "同時期の創価学会と世界の出来事",
+    photo: "写真",
     toTribute: "追悼文を読む",
   },
   contact: {
@@ -616,6 +628,9 @@ const es: Dictionary = {
     source: "Fuente de fechas y acontecimientos:",
     sourceName: "sitio oficial de Daisaku Ikeda",
     toTimeline: "Ir a la cronología",
+    personalEvents: "Acontecimientos personales",
+    parallelEvents: "Paralelamente en la Soka Gakkai y el mundo",
+    photo: "Foto",
     toTribute: "Leer el homenaje",
   },
   contact: {

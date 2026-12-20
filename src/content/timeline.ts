@@ -3,17 +3,19 @@ import type { Locale } from "@/i18n/config";
 /**
  * Key events in Daisaku Ikeda's life, written in our own words.
  * Dates follow the official timeline at https://www.daisakuikeda.org/main/profile/timeline/
- * date: "YYYY-MM-DD", "YYYY-MM" or "YYYY". kind "world" marks a world event for context.
+ * date: "YYYY-MM-DD", "YYYY-MM" or "YYYY". kind "personal" is his own life; "parallel" is Soka Gakkai and world events, as in the two columns of the original.
  */
 export type TimelineEntry = {
+  /** Stable key, e.g. "1960-05-03-personal". Timeline photos in Sanity point to it. */
+  id: string;
   date: string;
-  kind: "life" | "world";
+  kind: "personal" | "parallel";
   text: Record<Locale, string>;
 };
 
 type Row = [
   date: string,
-  kind: "life" | "world",
+  kind: "personal" | "parallel",
   no: string,
   en: string,
   pt: string,
@@ -24,7 +26,7 @@ type Row = [
 const rows: Row[] = [
   [
     "1928-01-02",
-    "life",
+    "personal",
     "Født i Ota bydel i Tokyo, i en familie som dyrket tang.",
     "Born in Ota Ward, Tokyo, into a family of seaweed farmers.",
     "Nasce no distrito de Ota, em Tóquio, numa família de cultivadores de algas.",
@@ -33,7 +35,7 @@ const rows: Row[] = [
   ],
   [
     "1944-11-18",
-    "life",
+    "parallel",
     "Tsunesaburo Makiguchi, Soka Gakkais første president, dør i fengsel etter mishandling og sult.",
     "Tsunesaburo Makiguchi, the Soka Gakkai's first president, dies in prison of abuse and malnutrition.",
     "Tsunesaburo Makiguchi, primeiro presidente da Soka Gakkai, morre na prisão em consequência de maus-tratos e desnutrição.",
@@ -42,7 +44,7 @@ const rows: Row[] = [
   ],
   [
     "1945-05-24",
-    "life",
+    "personal",
     "Familiens hjem brenner ned etter et flyangrep på Tokyo.",
     "The family home burns down after an air raid on Tokyo.",
     "A casa da família é destruída por um incêndio após um bombardeio a Tóquio.",
@@ -51,7 +53,7 @@ const rows: Row[] = [
   ],
   [
     "1945-08",
-    "world",
+    "parallel",
     "Atombombene over Hiroshima (6. august) og Nagasaki (9. august). Krigen ender 15. august.",
     "Atomic bombings of Hiroshima (6 August) and Nagasaki (9 August). The war ends on 15 August.",
     "Bombas atômicas sobre Hiroshima (6 de agosto) e Nagasaki (9 de agosto). A guerra termina em 15 de agosto.",
@@ -60,7 +62,7 @@ const rows: Row[] = [
   ],
   [
     "1947-05-30",
-    "life",
+    "personal",
     "Familien får vite at den eldste broren, Kiichi, har falt i Burma (Myanmar).",
     "The family learns that his eldest brother, Kiichi, was killed in Burma (Myanmar).",
     "A família recebe a notícia de que o irmão mais velho, Kiichi, morreu na Birmânia (Mianmar).",
@@ -69,7 +71,7 @@ const rows: Row[] = [
   ],
   [
     "1947-08-14",
-    "life",
+    "personal",
     "Møter Josei Toda på et samtalemøte. Toda blir hans mentor for livet.",
     "Meets Josei Toda at a discussion meeting. Toda becomes his lifelong mentor.",
     "Conhece Josei Toda numa reunião de palestra. Toda se torna seu mestre para toda a vida.",
@@ -78,7 +80,7 @@ const rows: Row[] = [
   ],
   [
     "1947-08-24",
-    "life",
+    "personal",
     "Blir medlem av Soka Gakkai og begynner å praktisere Nichiren-buddhismen.",
     "Joins the Soka Gakkai and begins practising Nichiren Buddhism.",
     "Ingressa na Soka Gakkai e começa a praticar o Budismo Nichiren.",
@@ -87,7 +89,7 @@ const rows: Row[] = [
   ],
   [
     "1949-01-03",
-    "life",
+    "personal",
     "Begynner i Todas forlag som redaktør for et magasin for gutter.",
     "Starts work at Toda's publishing company as editor of a boys' magazine.",
     "Começa a trabalhar na editora de Toda como editor de uma revista juvenil.",
@@ -96,7 +98,7 @@ const rows: Row[] = [
   ],
   [
     "1951-05-03",
-    "life",
+    "parallel",
     "Josei Toda blir Soka Gakkais andre president.",
     "Josei Toda becomes the Soka Gakkai's second president.",
     "Josei Toda torna-se o segundo presidente da Soka Gakkai.",
@@ -105,7 +107,7 @@ const rows: Row[] = [
   ],
   [
     "1952-05-03",
-    "life",
+    "personal",
     "Gifter seg med Kaneko Shiraki.",
     "Marries Kaneko Shiraki.",
     "Casa-se com Kaneko Shiraki.",
@@ -114,7 +116,7 @@ const rows: Row[] = [
   ],
   [
     "1953-01-02",
-    "life",
+    "personal",
     "Blir leder for ungdomsavdelingen.",
     "Appointed youth division leader.",
     "É nomeado responsável pela divisão dos jovens.",
@@ -123,7 +125,7 @@ const rows: Row[] = [
   ],
   [
     "1957-07-03",
-    "life",
+    "personal",
     "Arrestert i Osaka på falske anklager om brudd på valgloven. Han ble senere frifunnet fullt ut.",
     "Arrested in Osaka on false charges of breaking election law. He was later fully acquitted.",
     "É preso em Osaka sob falsas acusações de violar a lei eleitoral. Mais tarde foi totalmente absolvido.",
@@ -132,7 +134,7 @@ const rows: Row[] = [
   ],
   [
     "1957-09-08",
-    "life",
+    "parallel",
     "Toda legger fram sin erklæring om avskaffelse av atomvåpen.",
     "Toda issues his declaration calling for the abolition of nuclear weapons.",
     "Toda faz sua declaração pela abolição das armas nucleares.",
@@ -141,7 +143,7 @@ const rows: Row[] = [
   ],
   [
     "1958-04-02",
-    "life",
+    "parallel",
     "Josei Toda dør.",
     "Josei Toda dies.",
     "Falece Josei Toda.",
@@ -150,7 +152,7 @@ const rows: Row[] = [
   ],
   [
     "1960-05-03",
-    "life",
+    "personal",
     "Blir Soka Gakkais tredje president, 32 år gammel.",
     "Becomes the Soka Gakkai's third president, aged 32.",
     "Torna-se o terceiro presidente da Soka Gakkai, aos 32 anos.",
@@ -159,7 +161,7 @@ const rows: Row[] = [
   ],
   [
     "1960-10-02",
-    "life",
+    "personal",
     "Første utenlandsreise: USA, Canada og Brasil – starten på en verdensomspennende bevegelse.",
     "First journey abroad, to the USA, Canada and Brazil – the start of a worldwide movement.",
     "Primeira viagem ao exterior: Estados Unidos, Canadá e Brasil – o início de um movimento mundial.",
@@ -168,7 +170,7 @@ const rows: Row[] = [
   ],
   [
     "1961-10-04",
-    "life",
+    "personal",
     "Første reise til Europa, med besøk i ni land.",
     "First journey to Europe, visiting nine countries.",
     "Primeira viagem à Europa, visitando nove países.",
@@ -177,7 +179,7 @@ const rows: Row[] = [
   ],
   [
     "1962-01-25",
-    "life",
+    "personal",
     "Frifunnet i Osaka tingrett for anklagene fra 1957.",
     "Acquitted by the Osaka District Court of the 1957 charges.",
     "Absolvido pelo Tribunal Distrital de Osaka das acusações de 1957.",
@@ -186,7 +188,7 @@ const rows: Row[] = [
   ],
   [
     "1962-01-27",
-    "life",
+    "personal",
     "Grunnlegger Institute of Oriental Philosophy.",
     "Founds the Institute of Oriental Philosophy.",
     "Funda o Instituto de Filosofia Oriental.",
@@ -195,7 +197,7 @@ const rows: Row[] = [
   ],
   [
     "1963-10-18",
-    "life",
+    "personal",
     "Grunnlegger konsertforeningen Min-On.",
     "Founds the Min-On Concert Association.",
     "Funda a Associação de Concertos Min-On.",
@@ -204,7 +206,7 @@ const rows: Row[] = [
   ],
   [
     "1964-11-17",
-    "life",
+    "personal",
     "Grunnlegger partiet Komeito.",
     "Founds the Komeito party.",
     "Funda o partido Komeito.",
@@ -213,7 +215,7 @@ const rows: Row[] = [
   ],
   [
     "1964-12-02",
-    "life",
+    "personal",
     "Begynner å skrive Den menneskelige revolusjon, på Okinawa.",
     "Begins writing The Human Revolution, in Okinawa.",
     "Começa a escrever Revolução Humana, em Okinawa.",
@@ -222,7 +224,7 @@ const rows: Row[] = [
   ],
   [
     "1968-04",
-    "life",
+    "personal",
     "Den første Soka-skolen, en ungdomsskole og videregående skole i Tokyo, åpner.",
     "The first Soka school, a junior and senior high school in Tokyo, opens.",
     "Inaugura-se a primeira escola Soka, de ensino médio, em Tóquio.",
@@ -231,7 +233,7 @@ const rows: Row[] = [
   ],
   [
     "1968-09-08",
-    "life",
+    "personal",
     "Foreslår offentlig at Japan og Kina normaliserer de diplomatiske forbindelsene.",
     "Publicly proposes normalising diplomatic relations between Japan and China.",
     "Propõe publicamente a normalização das relações diplomáticas entre o Japão e a China.",
@@ -240,7 +242,7 @@ const rows: Row[] = [
   ],
   [
     "1971-04",
-    "life",
+    "personal",
     "Soka-universitetet åpner i Hachioji i Tokyo.",
     "Soka University opens in Hachioji, Tokyo.",
     "A Universidade Soka é inaugurada em Hachioji, Tóquio.",
@@ -249,7 +251,7 @@ const rows: Row[] = [
   ],
   [
     "1972-05-05",
-    "life",
+    "personal",
     "Møter historikeren Arnold Toynbee i London. Samtalene deres blir boken Choose Life.",
     "Meets the historian Arnold Toynbee in London. Their talks become the book Choose Life.",
     "Encontra o historiador Arnold Toynbee em Londres. Os diálogos dão origem ao livro Escolha a Vida.",
@@ -258,7 +260,7 @@ const rows: Row[] = [
   ],
   [
     "1974-05-30",
-    "life",
+    "personal",
     "Første besøk i Kina.",
     "First visit to China.",
     "Primeira visita à China.",
@@ -267,7 +269,7 @@ const rows: Row[] = [
   ],
   [
     "1974-09-08",
-    "life",
+    "personal",
     "Første besøk i Sovjetunionen, der han møter statsminister Aleksej Kosygin.",
     "First visit to the Soviet Union, where he meets Premier Alexei Kosygin.",
     "Primeira visita à União Soviética, onde se encontra com o primeiro-ministro Alexei Kossiguin.",
@@ -276,7 +278,7 @@ const rows: Row[] = [
   ],
   [
     "1974-12-05",
-    "life",
+    "personal",
     "Møter Kinas statsminister Zhou Enlai i Beijing.",
     "Meets Chinese Premier Zhou Enlai in Beijing.",
     "Encontra-se com o primeiro-ministro chinês Zhou Enlai, em Pequim.",
@@ -285,7 +287,7 @@ const rows: Row[] = [
   ],
   [
     "1975-01-26",
-    "life",
+    "personal",
     "Soka Gakkai International (SGI) grunnlegges på Guam med deltakere fra 51 land. Ikeda blir president.",
     "The Soka Gakkai International (SGI) is founded in Guam, with members from 51 countries. Ikeda becomes its president.",
     "A Soka Gakkai Internacional (SGI) é fundada em Guam, com membros de 51 países. Ikeda torna-se seu presidente.",
@@ -294,7 +296,7 @@ const rows: Row[] = [
   ],
   [
     "1975-05-27",
-    "life",
+    "personal",
     "Holder foredrag ved Moskva statsuniversitet og mottar sin første æresdoktorgrad.",
     "Lectures at Moscow State University and receives his first honorary doctorate.",
     "Faz uma palestra na Universidade Estatal de Moscou e recebe seu primeiro doutorado honoris causa.",
@@ -303,7 +305,7 @@ const rows: Row[] = [
   ],
   [
     "1978-05-22",
-    "life",
+    "personal",
     "Legger fram et tipunkts forslag om atomnedrustning for FNs første spesialsesjon om nedrustning.",
     "Submits a ten-point proposal on nuclear disarmament to the first UN Special Session on Disarmament.",
     "Apresenta uma proposta de dez pontos sobre desarmamento nuclear à primeira Sessão Especial da ONU sobre Desarmamento.",
@@ -312,7 +314,7 @@ const rows: Row[] = [
   ],
   [
     "1979-04-24",
-    "life",
+    "personal",
     "Trer av som president i Soka Gakkai, men fortsetter som president i SGI.",
     "Steps down as president of the Soka Gakkai, continuing as president of the SGI.",
     "Deixa a presidência da Soka Gakkai e continua como presidente da SGI.",
@@ -321,7 +323,7 @@ const rows: Row[] = [
   ],
   [
     "1983-01-25",
-    "life",
+    "personal",
     "Det første av de årlige fredsforslagene til FN publiseres. Det siste kommer i 2022.",
     "The first of his annual peace proposals to the UN is published. The last follows in 2022.",
     "É publicada a primeira de suas propostas de paz anuais à ONU. A última sairia em 2022.",
@@ -330,7 +332,7 @@ const rows: Row[] = [
   ],
   [
     "1983-05-12",
-    "life",
+    "parallel",
     "SGI får konsultativ status som frivillig organisasjon i FNs økonomiske og sosiale råd (ECOSOC).",
     "The SGI gains consultative status as an NGO with the UN Economic and Social Council (ECOSOC).",
     "A SGI obtém status consultivo como ONG junto ao Conselho Econômico e Social da ONU (ECOSOC).",
@@ -339,7 +341,7 @@ const rows: Row[] = [
   ],
   [
     "1983-08-08",
-    "life",
+    "personal",
     "Mottar FNs fredsmedalje.",
     "Receives the United Nations Peace Medal.",
     "Recebe a Medalha da Paz das Nações Unidas.",
@@ -348,7 +350,7 @@ const rows: Row[] = [
   ],
   [
     "1983-11-03",
-    "life",
+    "personal",
     "Grunnlegger Tokyo Fuji kunstmuseum.",
     "Founds the Tokyo Fuji Art Museum.",
     "Funda o Museu de Arte Fuji de Tóquio.",
@@ -357,7 +359,7 @@ const rows: Row[] = [
   ],
   [
     "1984-10-03",
-    "life",
+    "personal",
     "Sønnen Shirohisa dør, 29 år gammel.",
     "His son Shirohisa dies, aged 29.",
     "Seu filho Shirohisa falece, aos 29 anos.",
@@ -366,7 +368,7 @@ const rows: Row[] = [
   ],
   [
     "1987-02",
-    "life",
+    "personal",
     "Soka University of America innvier sitt første campus, i California.",
     "Soka University of America dedicates its first campus, in California.",
     "A Universidade Soka da América inaugura seu primeiro campus, na Califórnia.",
@@ -375,7 +377,7 @@ const rows: Row[] = [
   ],
   [
     "1989-11-09",
-    "world",
+    "parallel",
     "Berlinmuren faller.",
     "The Berlin Wall falls.",
     "Cai o Muro de Berlim.",
@@ -384,7 +386,7 @@ const rows: Row[] = [
   ],
   [
     "1990-07-27",
-    "life",
+    "personal",
     "Møter Mikhail Gorbatsjov i Kreml for første gang.",
     "Meets Mikhail Gorbachev for the first time, at the Kremlin.",
     "Encontra-se pela primeira vez com Mikhail Gorbachev, no Kremlin.",
@@ -393,7 +395,7 @@ const rows: Row[] = [
   ],
   [
     "1990-10-31",
-    "life",
+    "personal",
     "Møter Nelson Mandela i Tokyo, kort tid etter at Mandela ble løslatt.",
     "Meets Nelson Mandela in Tokyo, months after Mandela's release.",
     "Encontra-se com Nelson Mandela em Tóquio, meses após sua libertação.",
@@ -402,7 +404,7 @@ const rows: Row[] = [
   ],
   [
     "1993-01-30",
-    "life",
+    "personal",
     "Møter borgerrettighetsforkjemperen Rosa Parks i Los Angeles.",
     "Meets civil rights pioneer Rosa Parks in Los Angeles.",
     "Encontra-se com a ativista dos direitos civis Rosa Parks em Los Angeles.",
@@ -411,7 +413,7 @@ const rows: Row[] = [
   ],
   [
     "1993-08-06",
-    "life",
+    "personal",
     "Begynner å skrive Den nye menneskelige revolusjon.",
     "Begins writing The New Human Revolution.",
     "Começa a escrever Nova Revolução Humana.",
@@ -420,7 +422,7 @@ const rows: Row[] = [
   ],
   [
     "1993-09-24",
-    "life",
+    "personal",
     "Grunnlegger senteret i Boston som i dag heter Ikeda Center for Peace, Learning, and Dialogue.",
     "Founds the Boston centre now known as the Ikeda Center for Peace, Learning, and Dialogue.",
     "Funda em Boston o centro hoje conhecido como Centro Ikeda para Paz, Aprendizado e Diálogo.",
@@ -429,7 +431,7 @@ const rows: Row[] = [
   ],
   [
     "1995-11-23",
-    "life",
+    "parallel",
     "SGIs charter vedtas.",
     "The SGI Charter is adopted.",
     "É adotada a Carta da SGI.",
@@ -438,7 +440,7 @@ const rows: Row[] = [
   ],
   [
     "1996-02-11",
-    "life",
+    "personal",
     "Grunnlegger Toda-instituttet for global fred og politikkforskning, i dag Toda Peace Institute.",
     "Founds the Toda Institute for Global Peace and Policy Research, now the Toda Peace Institute.",
     "Funda o Instituto Toda para a Paz Global e Pesquisa de Políticas, hoje Instituto Toda para a Paz.",
@@ -447,7 +449,7 @@ const rows: Row[] = [
   ],
   [
     "1996-06-13",
-    "life",
+    "personal",
     "Holder foredrag om utdanning til verdensborgerskap ved Columbia University i New York.",
     "Lectures on education for global citizenship at Columbia University, New York.",
     "Faz uma palestra sobre educação para a cidadania global na Universidade Columbia, em Nova York.",
@@ -456,7 +458,7 @@ const rows: Row[] = [
   ],
   [
     "1998-10-26",
-    "life",
+    "parallel",
     "SGI overleverer over 13 millioner underskrifter for avskaffelse av atomvåpen til FN.",
     "The SGI presents over 13 million signatures for nuclear abolition at the UN.",
     "A SGI entrega à ONU mais de 13 milhões de assinaturas pela abolição das armas nucleares.",
@@ -465,7 +467,7 @@ const rows: Row[] = [
   ],
   [
     "2001-05",
-    "life",
+    "personal",
     "Soka University of America åpner sitt campus i Aliso Viejo i California.",
     "Soka University of America opens its campus in Aliso Viejo, California.",
     "A Universidade Soka da América inaugura seu campus em Aliso Viejo, Califórnia.",
@@ -474,7 +476,7 @@ const rows: Row[] = [
   ],
   [
     "2005-02-18",
-    "life",
+    "personal",
     "Møter fredsprisvinneren Wangari Maathai i Tokyo.",
     "Meets Nobel Peace laureate Wangari Maathai in Tokyo.",
     "Encontra-se em Tóquio com Wangari Maathai, ganhadora do Nobel da Paz.",
@@ -483,7 +485,7 @@ const rows: Row[] = [
   ],
   [
     "2006-10-07",
-    "life",
+    "personal",
     "Mottar sin 200. æresdoktorgrad, fra Beijing Normal University.",
     "Receives his 200th honorary doctorate, from Beijing Normal University.",
     "Recebe seu 200º doutorado honoris causa, da Universidade Normal de Pequim.",
@@ -492,7 +494,7 @@ const rows: Row[] = [
   ],
   [
     "2007-09-08",
-    "life",
+    "parallel",
     "SGI starter Folkets tiår for avskaffelse av atomvåpen.",
     "The SGI launches the People's Decade for Nuclear Abolition.",
     "A SGI lança a Década dos Povos pela Abolição Nuclear.",
@@ -501,7 +503,7 @@ const rows: Row[] = [
   ],
   [
     "2009-09-08",
-    "life",
+    "personal",
     "Legger fram et forslag i fem punkter for global solidaritet mot atomvåpen.",
     "Issues a five-point proposal for global solidarity towards nuclear abolition.",
     "Apresenta uma proposta de cinco pontos pela solidariedade global rumo à abolição nuclear.",
@@ -510,7 +512,7 @@ const rows: Row[] = [
   ],
   [
     "2013-11",
-    "life",
+    "parallel",
     "Hall of the Great Vow for Kosen-rufu åpner i Tokyo.",
     "The Hall of the Great Vow for Kosen-rufu opens in Tokyo.",
     "É inaugurado em Tóquio o Salão do Grande Juramento pelo Kosen-rufu.",
@@ -519,7 +521,7 @@ const rows: Row[] = [
   ],
   [
     "2018-08-06",
-    "life",
+    "personal",
     "Fullfører Den nye menneskelige revolusjon etter 25 år – 30 bind.",
     "Completes The New Human Revolution after 25 years – 30 volumes.",
     "Conclui Nova Revolução Humana após 25 anos – 30 volumes.",
@@ -528,7 +530,7 @@ const rows: Row[] = [
   ],
   [
     "2021-01-22",
-    "world",
+    "parallel",
     "FN-traktaten om forbud mot atomvåpen trer i kraft.",
     "The UN Treaty on the Prohibition of Nuclear Weapons enters into force.",
     "Entra em vigor o Tratado da ONU sobre a Proibição de Armas Nucleares.",
@@ -537,7 +539,7 @@ const rows: Row[] = [
   ],
   [
     "2022-04-28",
-    "life",
+    "personal",
     "Mottar sin 400. akademiske utmerkelse, fra Chungbuk National University i Sør-Korea.",
     "Receives his 400th academic honour, from Chungbuk National University in South Korea.",
     "Recebe sua 400ª distinção acadêmica, da Universidade Nacional de Chungbuk, na Coreia do Sul.",
@@ -546,19 +548,157 @@ const rows: Row[] = [
   ],
   [
     "2023-11-15",
-    "life",
+    "personal",
     "Daisaku Ikeda dør fredelig i sitt hjem i Tokyo, 95 år gammel.",
     "Daisaku Ikeda dies peacefully at his home in Tokyo, aged 95.",
     "Daisaku Ikeda falece serenamente em sua casa, em Tóquio, aos 95 anos.",
     "東京の自宅で老衰のため逝去。95歳。",
     "Daisaku Ikeda fallece serenamente en su casa de Tokio, a los 95 años.",
   ],
+  [
+    "1930-11-18",
+    "parallel",
+    "Makiguchis bok om verdiskapende pedagogikk trykkes for første gang. Datoen regnes som Soka Gakkais grunnleggelse.",
+    "First printing of Makiguchi's book on value-creating pedagogy. The date marks the founding of the Soka Gakkai.",
+    "Primeira impressão do livro de Makiguchi sobre a pedagogia da criação de valor. A data marca a fundação da Soka Gakkai.",
+    "牧口常三郎の『創価教育学体系』第1巻が発刊。この日が創価学会の創立記念日となる。",
+    "Primera impresión del libro de Makiguchi sobre la pedagogía de la creación de valor. La fecha marca la fundación de la Soka Gakkai.",
+  ],
+  [
+    "1941-12-07",
+    "parallel",
+    "Japan angriper Pearl Harbor, og krigen i Stillehavet begynner.",
+    "Japan attacks Pearl Harbor, and the war in the Pacific begins.",
+    "O Japão ataca Pearl Harbor, e começa a guerra no Pacífico.",
+    "日本が真珠湾を攻撃し、太平洋戦争が始まる。",
+    "Japón ataca Pearl Harbor y comienza la guerra del Pacífico.",
+  ],
+  [
+    "1943-07-06",
+    "parallel",
+    "Makiguchi og Toda arresteres og fengsles for å ha nektet å underkaste seg militærregimets statsreligion.",
+    "Makiguchi and Toda are arrested and jailed for refusing to submit to the military regime's state religion.",
+    "Makiguchi e Toda são presos por se recusarem a se submeter à religião de Estado do regime militar.",
+    "牧口と戸田が、軍部政府の国家神道に従わなかったため逮捕・投獄される。",
+    "Makiguchi y Toda son detenidos y encarcelados por negarse a someterse a la religión de Estado del régimen militar.",
+  ],
+  [
+    "1945-07-03",
+    "parallel",
+    "Josei Toda løslates fra fengselet i Tokyo.",
+    "Josei Toda is released from prison in Tokyo.",
+    "Josei Toda é libertado da prisão em Tóquio.",
+    "戸田城聖が東京の豊多摩刑務所から出獄。",
+    "Josei Toda sale de la prisión en Tokio.",
+  ],
+  [
+    "1945-10-24",
+    "parallel",
+    "De forente nasjoner (FN) opprettes.",
+    "The United Nations is founded.",
+    "É fundada a Organização das Nações Unidas (ONU).",
+    "国際連合が発足。",
+    "Se funda la Organización de las Naciones Unidas (ONU).",
+  ],
+  [
+    "1961-08-13",
+    "parallel",
+    "Berlinmuren bygges og deler byen i 28 år.",
+    "The Berlin Wall is built, dividing the city for 28 years.",
+    "É erguido o Muro de Berlim, que dividiria a cidade por 28 anos.",
+    "ベルリンの壁が築かれ、28年にわたって街が分断される。",
+    "Se levanta el Muro de Berlín, que dividirá la ciudad durante 28 años.",
+  ],
+  [
+    "1962-10-22",
+    "parallel",
+    "Cubakrisen.",
+    "The Cuban Missile Crisis.",
+    "Crise dos mísseis de Cuba.",
+    "キューバ危機。",
+    "Crisis de los misiles de Cuba.",
+  ],
+  [
+    "1972-09-29",
+    "parallel",
+    "Japan og Kina normaliserer de diplomatiske forbindelsene.",
+    "Japan and China normalise diplomatic relations.",
+    "Japão e China normalizam as relações diplomáticas.",
+    "日中国交正常化。",
+    "Japón y China normalizan sus relaciones diplomáticas.",
+  ],
+  [
+    "1975-01-10",
+    "parallel",
+    "Ungdom i Soka Gakkai overleverer ti millioner underskrifter for avskaffelse av atomvåpen til FN.",
+    "Soka Gakkai youth present ten million signatures for nuclear abolition to the UN.",
+    "Jovens da Soka Gakkai entregam à ONU dez milhões de assinaturas pela abolição das armas nucleares.",
+    "創価学会青年部が核兵器廃絶を求める1000万人の署名を国連に提出。",
+    "Jóvenes de la Soka Gakkai entregan a la ONU diez millones de firmas por la abolición de las armas nucleares.",
+  ],
+  [
+    "1990-02-11",
+    "parallel",
+    "Nelson Mandela løslates fra fengsel i Sør-Afrika.",
+    "Nelson Mandela is released from prison in South Africa.",
+    "Nelson Mandela é libertado da prisão na África do Sul.",
+    "南アフリカでネルソン・マンデラ氏が釈放される。",
+    "Nelson Mandela sale de prisión en Sudáfrica.",
+  ],
+  [
+    "2001-09-11",
+    "parallel",
+    "Terrorangrepene mot World Trade Center i New York og Pentagon.",
+    "Terrorist attacks on the World Trade Center in New York and the Pentagon.",
+    "Ataques terroristas ao World Trade Center, em Nova York, e ao Pentágono.",
+    "ニューヨークの世界貿易センタービルと国防総省へのテロ攻撃。",
+    "Atentados terroristas contra el World Trade Center de Nueva York y el Pentágono.",
+  ],
+  [
+    "2005-01-26",
+    "parallel",
+    "SGI feirer 30 år, med rundt tolv millioner medlemmer.",
+    "The SGI celebrates its 30th anniversary, with some twelve million members.",
+    "A SGI celebra 30 anos, com cerca de doze milhões de membros.",
+    "SGI発足30周年。メンバーは約1200万人に。",
+    "La SGI celebra su 30.º aniversario, con unos doce millones de miembros.",
+  ],
+  [
+    "2011-03-11",
+    "parallel",
+    "Det store jordskjelvet og tsunamien i Øst-Japan, og atomulykken i Fukushima.",
+    "The Great East Japan Earthquake and tsunami, and the Fukushima nuclear disaster.",
+    "O grande terremoto e tsunami do leste do Japão, e o desastre nuclear de Fukushima.",
+    "東日本大震災と津波、福島第一原子力発電所事故。",
+    "El gran terremoto y tsunami del este de Japón, y el desastre nuclear de Fukushima.",
+  ],
+  [
+    "2020-03-11",
+    "parallel",
+    "Verdens helseorganisasjon erklærer covid-19 som en pandemi.",
+    "The World Health Organization declares COVID-19 a pandemic.",
+    "A Organização Mundial da Saúde declara a COVID-19 uma pandemia.",
+    "世界保健機関（WHO）が新型コロナウイルス感染症のパンデミックを宣言。",
+    "La Organización Mundial de la Salud declara la COVID-19 una pandemia.",
+  ],
+  [
+    "2023-11-23",
+    "parallel",
+    "Soka Gakkai holder minnestund for Daisaku Ikeda, sendt til rundt 1000 steder.",
+    "The Soka Gakkai holds a memorial service for Daisaku Ikeda, broadcast to some 1,000 venues.",
+    "A Soka Gakkai realiza uma cerimônia em memória de Daisaku Ikeda, transmitida para cerca de mil locais.",
+    "創価学会が池田大作名誉会長の追悼の集いを開催。約1000会場に中継される。",
+    "La Soka Gakkai celebra un acto en memoria de Daisaku Ikeda, transmitido a unos mil lugares.",
+  ],
 ];
 
-export const timeline: TimelineEntry[] = rows.map(([date, kind, no, en, pt, ja, es]) => ({
-  date,
-  kind,
-  text: { no, en, pt, ja, es },
-}));
+export const timeline: TimelineEntry[] = [...rows]
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .map(([date, kind, no, en, pt, ja, es]) => ({
+    id: `${date}-${kind}`,
+    date,
+    kind,
+    text: { no, en, pt, ja, es },
+  }));
 
 export const timelineSource = "https://www.daisakuikeda.org/main/profile/timeline/";
