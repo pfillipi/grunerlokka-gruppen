@@ -20,6 +20,7 @@ export default defineConfig({
           .items([
             S.documentTypeListItem("meeting").title("Møter"),
             S.documentTypeListItem("post").title("Nyheter"),
+            S.documentTypeListItem("timelinePhoto").title("Foto til tidslinjen"),
           ]),
     }),
   ],
