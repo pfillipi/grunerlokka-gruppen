@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { NavLink } from "./NavLink";
+import type { NavEntry } from "./nav";
 
 export function MobileMenu({
   items,
   locale,
   labels,
 }: {
-  items: { href: string; label: string }[];
+  items: NavEntry[];
   locale: Locale;
   labels: { menu: string; close: string; language: string };
 }) {
@@ -70,11 +71,39 @@ export function MobileMenu({
           className="bg-paper fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto px-5 pt-4 pb-10"
         >
           <nav aria-label={labels.menu} className="flex flex-col gap-1">
-            {items.map((item) => (
-              <NavLink key={item.href} href={item.href} className="px-4 py-3.5 font-serif text-2xl">
-                {item.label}
-              </NavLink>
-            ))}
+            {items.map((item) =>
+              item.groups ? (
+                <div key={item.label} className="border-line my-2 border-y py-3">
+                  <p className="px-4 pt-1 pb-2 font-serif text-2xl">{item.label}</p>
+                  {item.groups.map((group, i) => (
+                    <div key={i} className="pl-4">
+                      {group.heading && (
+                        <p className="text-ink-soft px-4 pt-2 pb-1 text-xs font-medium tracking-wide uppercase">
+                          {group.heading}
+                        </p>
+                      )}
+                      {group.links.map((link) => (
+                        <NavLink
+                          key={link.href}
+                          href={link.href}
+                          className="block px-4 py-2.5 text-lg"
+                        >
+                          {link.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <NavLink
+                  key={item.href}
+                  href={item.href}
+                  className="px-4 py-3.5 font-serif text-2xl"
+                >
+                  {item.label}
+                </NavLink>
+              ),
+            )}
           </nav>
           <div className="border-line mt-8 border-t pt-6">
             <LanguageSwitcher locale={locale} label={labels.language} className="ml-0" />

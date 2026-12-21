@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { navItems } from "./Header";
+import { flatNavLinks, navItems } from "./nav";
 
 export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
 
@@ -30,7 +30,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
                 {t.nav.home}
               </Link>
             </li>
-            {navItems(locale, t).map((item) => (
+            {flatNavLinks(navItems(locale, t)).map((item) => (
               <li key={item.href}>
                 <Link className="hover:text-accent" href={item.href}>
                   {item.label}
