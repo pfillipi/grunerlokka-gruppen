@@ -143,6 +143,9 @@ const no = {
       },
     ],
   },
+  sokaGakkai: {
+    source: "Kilde og mer å lese (på engelsk):",
+  },
   footer: {
     about:
       "En gruppe i SGI-Norge. Vi praktiserer Nichiren-buddhismen i Soka Gakkai på Grünerløkka i Oslo.",

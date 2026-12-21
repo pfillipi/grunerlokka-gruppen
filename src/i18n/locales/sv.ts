@@ -144,6 +144,9 @@ const sv: Dictionary = {
       },
     ],
   },
+  sokaGakkai: {
+    source: "Källa och mer läsning (på engelska):",
+  },
   footer: {
     about: "En grupp i SGI Norge som utövar Soka Gakkais Nichirenbuddhism på Grünerløkka i Oslo.",
     note: "Det här är en lokal grupps webbplats, inte SGI Norges officiella webbplats.",

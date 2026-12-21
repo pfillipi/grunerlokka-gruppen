@@ -148,6 +148,9 @@ const fr: Dictionary = {
       },
     ],
   },
+  sokaGakkai: {
+    source: "Source et lectures complémentaires (en anglais) :",
+  },
   footer: {
     about:
       "Un groupe de la SGI Norvège qui pratique le bouddhisme de Nichiren de la Soka Gakkai à Grünerløkka, Oslo.",
