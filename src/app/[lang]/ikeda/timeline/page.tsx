@@ -204,9 +204,10 @@ export default async function TimelinePage({ params }: PageProps<"/[lang]/ikeda/
           <a
             href={timelineSource}
             className="hover:text-accent underline underline-offset-4"
-            rel="noopener"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {t.ikeda.sourceName}
+            {t.ikeda.sourceName} <span aria-hidden="true">↗</span>
           </a>
           .
         </p>

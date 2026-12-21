@@ -130,9 +130,10 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/soka-ga
           <a
             href={info.source}
             className="hover:text-accent underline underline-offset-4"
-            rel="noopener"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            sokaglobal.org
+            sokaglobal.org <span aria-hidden="true">↗</span>
           </a>
         </p>
       </div>
