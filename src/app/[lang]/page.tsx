@@ -41,6 +41,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             url: `${siteUrl}/${lang}`,
             description: t.siteDescription,
             areaServed: { "@type": "Place", name: "Grünerløkka, Oslo" },
+            parentOrganization: {
+              "@type": "Organization",
+              name: "SGI-Norge (Soka Gakkai International Norway)",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Christian Krohgs gate 34",
+                addressLocality: "Oslo",
+                addressCountry: "NO",
+              },
+            },
             address: {
               "@type": "PostalAddress",
               addressLocality: "Oslo",

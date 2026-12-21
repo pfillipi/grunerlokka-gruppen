@@ -4,16 +4,8 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { MobileMenu } from "./MobileMenu";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { NavLink } from "./NavLink";
-
-export function navItems(locale: Locale, t: Dictionary) {
-  return [
-    { href: `/${locale}/meetings`, label: t.nav.meetings },
-    { href: `/${locale}/news`, label: t.nav.news },
-    { href: `/${locale}/ikeda`, label: t.nav.tribute },
-    { href: `/${locale}/ikeda/timeline`, label: t.nav.timeline },
-    { href: `/${locale}/contact`, label: t.nav.contact },
-  ];
-}
+import { NavDropdown } from "./NavDropdown";
+import { navItems } from "./nav";
 
 export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
   const items = navItems(locale, t);
@@ -34,11 +26,15 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
         </Link>
 
         <nav aria-label={t.menu} className="hidden items-center gap-1 lg:flex">
-          {items.map((item) => (
-            <NavLink key={item.href} href={item.href}>
-              {item.label}
-            </NavLink>
-          ))}
+          {items.map((item) =>
+            item.groups ? (
+              <NavDropdown key={item.label} entry={item} />
+            ) : (
+              <NavLink key={item.href} href={item.href}>
+                {item.label}
+              </NavLink>
+            ),
+          )}
           <LanguageSwitcher locale={locale} label={t.language} />
         </nav>
 

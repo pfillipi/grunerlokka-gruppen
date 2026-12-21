@@ -5,7 +5,7 @@ import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/site";
 import { PageHeader } from "@/components/PageHeader";
 
-const LAST_UPDATED = "2026-12-20";
+const LAST_UPDATED = "2026-12-21";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/privacy">) {
   const { lang } = await params;
