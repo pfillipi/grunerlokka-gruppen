@@ -143,6 +143,9 @@ const ja: Dictionary = {
       },
     ],
   },
+  sokaGakkai: {
+    source: "出典・さらに詳しく（英語）：",
+  },
   footer: {
     about:
       "SGIノルウェーのグループ。オスロのグリューネルロッカで創価学会の日蓮仏法を実践しています。",

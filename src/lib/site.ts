@@ -13,6 +13,9 @@ export const staticPaths = [
   "/news",
   "/ikeda",
   "/ikeda/timeline",
+  "/soka-gakkai/founding-presidents",
+  "/soka-gakkai/makiguchi",
+  "/soka-gakkai/toda",
   "/contact",
   "/privacy",
 ] as const;

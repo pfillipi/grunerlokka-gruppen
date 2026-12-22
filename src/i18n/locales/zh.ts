@@ -138,6 +138,9 @@ const zh: Dictionary = {
       },
     ],
   },
+  sokaGakkai: {
+    source: "资料来源及延伸阅读（英文）：",
+  },
   footer: {
     about: "SGI挪威的一个小组，在奥斯陆格吕内尔洛卡实践创价学会的日莲佛法。",
     note: "这是一个地区小组的网站，不是SGI挪威的官方网站。",
