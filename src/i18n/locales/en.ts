@@ -4,7 +4,7 @@ const en: Dictionary = {
   siteName: "Grünerløkka Group",
   siteTagline: "Nichiren Buddhism of the Soka Gakkai – Grünerløkka, Oslo",
   siteDescription:
-    "The Grünerløkka Group is a local community in Oslo practising the Nichiren Buddhism of the Soka Gakkai. Find our meetings, news for members, a tribute to Daisaku Ikeda and a timeline of his life.",
+    "The Grünerløkka Group is a group of SGI Norway, practising the Nichiren Buddhism of the Soka Gakkai in Oslo. Find our meetings, news for members, a tribute to Daisaku Ikeda and a timeline of his life.",
   skipToContent: "Skip to content",
   menu: "Menu",
   close: "Close",
@@ -17,12 +17,14 @@ const en: Dictionary = {
     tribute: "A tribute",
     timeline: "Timeline",
     contact: "Contact",
+    about: "About the Soka Gakkai",
+    presidents: "Lives of the founding presidents",
     privacy: "Privacy",
   },
   home: {
     eyebrow: "Grünerløkka · Oslo",
     title: "A community of hope, dialogue and human growth",
-    lead: "We are a local group in Oslo practising the Nichiren Buddhism of the Soka Gakkai. We meet to chant together, study and encourage one another – and anyone who is curious is warmly welcome.",
+    lead: "We are a group of SGI Norway in Grünerløkka, Oslo, practising the Nichiren Buddhism of the Soka Gakkai. We meet to chant together, study and encourage one another – and anyone who is curious is warmly welcome.",
     ctaMeetings: "See upcoming meetings",
     ctaContact: "Get in touch",
     upcoming: "Upcoming meetings",
@@ -96,6 +98,16 @@ const en: Dictionary = {
     name: "Name",
     email: "Email",
     message: "Message",
+    phone: "Phone",
+    optional: "optional",
+    whatsapp: "You can contact me on WhatsApp at this number.",
+    didYouMean: "Did you mean",
+    keepEmail: "Is your address right after all? Press “Send message” again.",
+    emailNotFound: "We can't find this email address. Please check that it is spelled correctly.",
+    phoneInvalid:
+      "The phone number doesn't look right. Please include the country code, for example +47 912 34 567.",
+    whatsappNeedsPhone:
+      "Please enter your phone number if you'd like us to contact you on WhatsApp.",
     consent:
       "I agree that the Grünerløkka Group may use the details I send to reply to me. I understand that my message may reveal my interest in Buddhism.",
     privacyLink: "Read the privacy policy",
@@ -118,7 +130,7 @@ const en: Dictionary = {
       },
       {
         h: "What we collect",
-        p: "This website uses no tracking cookies and no analytics. The only data we collect is what you write in the contact form yourself: name, email address and message.",
+        p: "This site uses no tracking cookies and no analytics tools. The only thing we collect is what you write in the contact form yourself: your name, email address and message, and, if you wish, your phone number and whether we may contact you on WhatsApp. If you ask us to, we reply on WhatsApp, which is run by Meta.",
       },
       {
         h: "Why, and on what basis",
@@ -134,9 +146,13 @@ const en: Dictionary = {
       },
     ],
   },
+  sokaGakkai: {
+    source: "Source and further reading:",
+  },
   footer: {
-    about: "A local community in Oslo practising the Nichiren Buddhism of the Soka Gakkai.",
-    note: "This is a local group's website.",
+    about:
+      "A group of SGI Norway, practising the Nichiren Buddhism of the Soka Gakkai in Grünerløkka, Oslo.",
+    note: "This is the website of a local group, not the official website of SGI Norway.",
   },
   notFound: {
     title: "Page not found",

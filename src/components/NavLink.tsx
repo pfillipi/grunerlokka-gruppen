@@ -21,7 +21,7 @@ export function NavLink({
       href={href}
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className={`hover:bg-sand aria-[current=page]:bg-ink aria-[current=page]:text-paper rounded-full px-3.5 py-2 text-[0.95rem] transition-colors ${className}`}
+      className={`hover:bg-sand aria-[current=page]:bg-ink aria-[current=page]:text-paper rounded-full px-3.5 py-2 transition-colors ${className || "text-[0.95rem]"}`}
     >
       {children}
     </Link>

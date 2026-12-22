@@ -4,7 +4,7 @@ const fr: Dictionary = {
   siteName: "Groupe Grünerløkka",
   siteTagline: "Le bouddhisme de Nichiren de la Soka Gakkai – Grünerløkka, Oslo",
   siteDescription:
-    "Le Groupe Grünerløkka est une communauté locale d'Oslo qui pratique le bouddhisme de Nichiren de la Soka Gakkai. Retrouvez nos réunions, les nouvelles pour les membres, un hommage à Daisaku Ikeda et la chronologie de sa vie.",
+    "Le Groupe Grünerløkka est un groupe de la SGI Norvège qui pratique le bouddhisme de Nichiren de la Soka Gakkai à Oslo. Retrouvez nos réunions, les nouvelles pour les membres, un hommage à Daisaku Ikeda et la chronologie de sa vie.",
   skipToContent: "Aller au contenu",
   menu: "Menu",
   close: "Fermer",
@@ -17,12 +17,14 @@ const fr: Dictionary = {
     tribute: "Hommage",
     timeline: "Chronologie",
     contact: "Contact",
+    about: "À propos de la Soka Gakkai",
+    presidents: "La vie des présidents fondateurs",
     privacy: "Confidentialité",
   },
   home: {
     eyebrow: "Grünerløkka · Oslo",
     title: "Une communauté d'espoir, de dialogue et d'épanouissement humain",
-    lead: "Nous sommes un groupe local d'Oslo qui pratique le bouddhisme de Nichiren de la Soka Gakkai. Nous nous retrouvons pour réciter ensemble, étudier et nous encourager mutuellement – et toute personne curieuse est la bienvenue.",
+    lead: "Nous sommes un groupe de la SGI Norvège à Grünerløkka, Oslo, et nous pratiquons le bouddhisme de Nichiren de la Soka Gakkai. Nous nous retrouvons pour réciter ensemble, étudier et nous encourager mutuellement – et toute personne curieuse est la bienvenue.",
     ctaMeetings: "Voir les prochaines réunions",
     ctaContact: "Nous contacter",
     upcoming: "Prochaines réunions",
@@ -96,6 +98,17 @@ const fr: Dictionary = {
     name: "Nom",
     email: "E-mail",
     message: "Message",
+    phone: "Téléphone",
+    optional: "facultatif",
+    whatsapp: "Vous pouvez me contacter sur WhatsApp à ce numéro.",
+    didYouMean: "Vouliez-vous dire",
+    keepEmail:
+      "Votre adresse est-elle correcte malgré tout ? Cliquez de nouveau sur « Envoyer le message ».",
+    emailNotFound: "Nous ne trouvons pas cette adresse e-mail. Vérifiez qu'elle est bien écrite.",
+    phoneInvalid:
+      "Le numéro de téléphone ne semble pas correct. Indiquez l'indicatif du pays, par exemple +47 912 34 567.",
+    whatsappNeedsPhone:
+      "Indiquez votre numéro de téléphone si vous souhaitez que nous vous contactions sur WhatsApp.",
     consent:
       "J'accepte que le Groupe Grünerløkka utilise les informations que j'envoie pour me répondre. Je comprends que mon message peut révéler mon intérêt pour le bouddhisme.",
     privacyLink: "Lire la politique de confidentialité",
@@ -119,7 +132,7 @@ const fr: Dictionary = {
       },
       {
         h: "Ce que nous collectons",
-        p: "Ce site n'utilise ni cookies de suivi ni outils d'analyse. Nous collectons uniquement ce que vous écrivez vous-même dans le formulaire de contact : nom, adresse e-mail et message.",
+        p: "Ce site n'utilise ni cookies de suivi ni outils d'analyse. Nous collectons uniquement ce que vous écrivez vous-même dans le formulaire de contact : nom, adresse e-mail et message, et, si vous le souhaitez, votre numéro de téléphone et si nous pouvons vous contacter sur WhatsApp. Si vous le demandez, nous vous répondons sur WhatsApp, un service de Meta.",
       },
       {
         h: "Pourquoi, et sur quelle base",
@@ -135,9 +148,13 @@ const fr: Dictionary = {
       },
     ],
   },
+  sokaGakkai: {
+    source: "Source et lectures complémentaires (en anglais) :",
+  },
   footer: {
-    about: "Une communauté locale d'Oslo qui pratique le bouddhisme de Nichiren de la Soka Gakkai.",
-    note: "Ceci est le site d'un groupe local.",
+    about:
+      "Un groupe de la SGI Norvège qui pratique le bouddhisme de Nichiren de la Soka Gakkai à Grünerløkka, Oslo.",
+    note: "Ceci est le site d'un groupe local, et non le site officiel de la SGI Norvège.",
   },
   notFound: {
     title: "Page introuvable",

@@ -7,8 +7,12 @@ import { formatDate, paragraphs } from "@/lib/format";
 import { pageMetadata, siteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 
+/** Stands in when there are no posts yet: Cache Components needs at least one param, and the page shows 404 for it. */
+const NO_POSTS_SLUG = "_";
+
 export async function generateStaticParams() {
   const posts = await getPosts(200);
+  if (posts.length === 0) return [{ lang: locales[0], slug: NO_POSTS_SLUG }];
   return locales.flatMap((lang) => posts.map((p) => ({ lang, slug: p.slug })));
 }
 

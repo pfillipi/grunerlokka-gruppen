@@ -2,7 +2,7 @@ const no = {
   siteName: "Grünerløkka-gruppen",
   siteTagline: "Nichiren-buddhismen i Soka Gakkai – Grünerløkka, Oslo",
   siteDescription:
-    "Grünerløkka-gruppen er et lokalt fellesskap i Oslo som praktiserer Nichiren-buddhismen i Soka Gakkai. Her finner du møter, nyheter for medlemmer, en hyllest til Daisaku Ikeda og hans livs tidslinje.",
+    "Grünerløkka-gruppen er en gruppe i SGI-Norge, og vi praktiserer Nichiren-buddhismen i Soka Gakkai i Oslo. Her finner du møter, nyheter for medlemmer, en hyllest til Daisaku Ikeda og hans livs tidslinje.",
   skipToContent: "Hopp til innholdet",
   menu: "Meny",
   close: "Lukk",
@@ -15,12 +15,14 @@ const no = {
     tribute: "En hyllest",
     timeline: "Tidslinje",
     contact: "Kontakt",
+    about: "Om Soka Gakkai",
+    presidents: "De grunnleggende presidentenes liv",
     privacy: "Personvern",
   },
   home: {
     eyebrow: "Grünerløkka · Oslo",
     title: "Et fellesskap for håp, dialog og menneskelig vekst",
-    lead: "Vi er en lokal gruppe i Oslo som praktiserer Nichiren-buddhismen i Soka Gakkai. Vi møtes for å sjante sammen, studere og oppmuntre hverandre – og alle som er nysgjerrige, er hjertelig velkommen.",
+    lead: "Vi er en gruppe i SGI-Norge på Grünerløkka i Oslo, og vi praktiserer Nichiren-buddhismen i Soka Gakkai. Vi møtes for å sjante sammen, studere og oppmuntre hverandre – og alle som er nysgjerrige, er hjertelig velkommen.",
     ctaMeetings: "Se kommende møter",
     ctaContact: "Ta kontakt",
     upcoming: "Kommende møter",
@@ -94,6 +96,16 @@ const no = {
     name: "Navn",
     email: "E-post",
     message: "Melding",
+    phone: "Telefon",
+    optional: "valgfritt",
+    whatsapp: "Dere kan kontakte meg på WhatsApp på dette nummeret.",
+    didYouMean: "Mente du",
+    keepEmail: "Er adressen riktig likevel? Trykk «Send melding» igjen.",
+    emailNotFound: "Vi finner ikke denne e-postadressen. Sjekk at den er skrevet riktig.",
+    phoneInvalid:
+      "Telefonnummeret ser ikke riktig ut. Skriv det gjerne med landskode, for eksempel +47 912 34 567.",
+    whatsappNeedsPhone:
+      "Skriv inn telefonnummeret ditt hvis du vil at vi skal kontakte deg på WhatsApp.",
     consent:
       "Jeg samtykker til at Grünerløkka-gruppen bruker opplysningene jeg sender, for å svare meg. Jeg forstår at meldingen kan si noe om min interesse for buddhisme.",
     privacyLink: "Les personvernerklæringen",
@@ -115,7 +127,7 @@ const no = {
       },
       {
         h: "Hva vi samler inn",
-        p: "Nettstedet bruker ingen informasjonskapsler for sporing og ingen analyseverktøy. Det eneste vi samler inn, er det du selv skriver i kontaktskjemaet: navn, e-postadresse og melding.",
+        p: "Nettstedet bruker ingen informasjonskapsler for sporing og ingen analyseverktøy. Det eneste vi samler inn, er det du selv skriver i kontaktskjemaet: navn, e-postadresse og melding, og hvis du vil, telefonnummer og om vi kan kontakte deg på WhatsApp. Ber du om det, svarer vi deg på WhatsApp, som drives av Meta.",
       },
       {
         h: "Hvorfor, og med hvilket grunnlag",
@@ -131,9 +143,13 @@ const no = {
       },
     ],
   },
+  sokaGakkai: {
+    source: "Kilde og mer å lese (på engelsk):",
+  },
   footer: {
-    about: "Et lokalt fellesskap i Oslo som praktiserer Nichiren-buddhismen i Soka Gakkai.",
-    note: "Dette er en lokal gruppes nettsted.",
+    about:
+      "En gruppe i SGI-Norge. Vi praktiserer Nichiren-buddhismen i Soka Gakkai på Grünerløkka i Oslo.",
+    note: "Dette er nettstedet til en lokal gruppe, ikke SGI-Norges offisielle nettsted.",
   },
   notFound: {
     title: "Fant ikke siden",

@@ -49,9 +49,10 @@ export function MeetingCard({
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meeting.address)}`}
                   className="hover:text-accent underline underline-offset-4"
-                  rel="noopener"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  {meeting.address}
+                  {meeting.address} <span aria-hidden="true">↗</span>
                 </a>
               </>
             )}

@@ -15,7 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: (path === "" || path === "/meetings" || path === "/news"
         ? "weekly"
         : "yearly") as "weekly" | "yearly",
-      priority: path === "" ? 1 : path.startsWith("/ikeda") ? 0.8 : 0.6,
+      priority:
+        path === "" ? 1 : path.startsWith("/ikeda") || path.startsWith("/soka-gakkai") ? 0.8 : 0.6,
       alternates: { languages: languages(path) },
     })),
   );
