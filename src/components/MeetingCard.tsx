@@ -3,6 +3,7 @@ import { pick, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Meeting } from "@/lib/content";
 import { formatDateTime, formatTime, paragraphs } from "@/lib/format";
+import { MapLink } from "./MapLink";
 
 export function MeetingCard({
   meeting,
@@ -46,14 +47,7 @@ export function MeetingCard({
             {meeting.address && (
               <>
                 {", "}
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meeting.address)}`}
-                  className="hover:text-accent underline underline-offset-4"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {meeting.address} <span aria-hidden="true">↗</span>
-                </a>
+                <MapLink venue={venue} address={meeting.address} t={t} />
               </>
             )}
           </span>

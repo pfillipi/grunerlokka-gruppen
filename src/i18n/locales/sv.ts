@@ -144,6 +144,12 @@ const sv: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "Öppnas i en ny flik",
+    map: "Se kartan och hitta vägen.",
+    sokaGlobal: "SGI:s egen sida om ämnet, på engelska.",
+    timeline: "Den ursprungliga tidslinjen över Daisaku Ikedas liv, på engelska.",
+  },
   sokaGakkai: {
     source: "Källa och mer läsning (på engelska):",
   },

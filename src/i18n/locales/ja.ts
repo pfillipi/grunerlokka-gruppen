@@ -143,6 +143,12 @@ const ja: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "新しいタブで開きます",
+    map: "地図と行き方を見る。",
+    sokaGlobal: "このテーマについてのSGI公式ページ（英語）。",
+    timeline: "池田大作の生涯をたどる元の年表（英語）。",
+  },
   sokaGakkai: {
     source: "出典・さらに詳しく（英語）：",
   },

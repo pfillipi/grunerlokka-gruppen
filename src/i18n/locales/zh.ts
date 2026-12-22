@@ -138,6 +138,12 @@ const zh: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "在新标签页中打开",
+    map: "查看地图和路线。",
+    sokaGlobal: "SGI官方网站上的相关页面（英文）。",
+    timeline: "池田大作生平年表的原始页面（英文）。",
+  },
   sokaGakkai: {
     source: "资料来源及延伸阅读（英文）：",
   },

@@ -145,6 +145,12 @@ const es: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "Se abre en una pestaña nueva",
+    map: "Consulta el mapa y cómo llegar.",
+    sokaGlobal: "La página de la propia SGI sobre el tema, en inglés.",
+    timeline: "La cronología original de la vida de Daisaku Ikeda, en inglés.",
+  },
   sokaGakkai: {
     source: "Fuente y lecturas complementarias (en inglés):",
   },

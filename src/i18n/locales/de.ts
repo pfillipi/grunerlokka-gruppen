@@ -148,6 +148,12 @@ const de: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "Öffnet in einem neuen Tab",
+    map: "Karte und Wegbeschreibung ansehen.",
+    sokaGlobal: "Die Seite der SGI zu diesem Thema, auf Englisch.",
+    timeline: "Die ursprüngliche Zeitleiste zum Leben von Daisaku Ikeda, auf Englisch.",
+  },
   sokaGakkai: {
     source: "Quelle und weiterführende Lektüre (auf Englisch):",
   },

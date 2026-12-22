@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, pick, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { timeline, timelineSource, type TimelineEntry } from "@/content/timeline";
+import { ExternalLink } from "@/components/ExternalLink";
 import { getTimelinePhotos, type TimelinePhoto } from "@/lib/content";
 import { formatDecade, formatTimelineDay } from "@/lib/format";
 import { pageMetadata } from "@/lib/site";
@@ -201,14 +202,15 @@ export default async function TimelinePage({ params }: PageProps<"/[lang]/ikeda/
 
         <p className="text-ink-soft mt-6 text-sm">
           {t.ikeda.source}{" "}
-          <a
+          <ExternalLink
             href={timelineSource}
-            className="hover:text-accent underline underline-offset-4"
-            target="_blank"
-            rel="noopener noreferrer"
+            title={t.ikeda.timelineTitle}
+            text={t.links.timeline}
+            site="daisakuikeda.org"
+            newTab={t.links.newTab}
           >
-            {t.ikeda.sourceName} <span aria-hidden="true">↗</span>
-          </a>
+            {t.ikeda.sourceName}
+          </ExternalLink>
           .
         </p>
         <Link

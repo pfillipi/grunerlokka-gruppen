@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { articleInfo, articleSlugs, getArticle, isArticleSlug } from "@/content/articles";
 import { pageMetadata, siteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
+import { ExternalLink } from "@/components/ExternalLink";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => articleSlugs.map((slug) => ({ lang, slug })));
@@ -127,14 +128,15 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/soka-ga
 
         <p className="text-ink-soft mt-8 text-sm">
           {t.sokaGakkai.source}{" "}
-          <a
+          <ExternalLink
             href={info.source}
-            className="hover:text-accent underline underline-offset-4"
-            target="_blank"
-            rel="noopener noreferrer"
+            title={article.title}
+            text={t.links.sokaGlobal}
+            site="sokaglobal.org"
+            newTab={t.links.newTab}
           >
-            sokaglobal.org <span aria-hidden="true">↗</span>
-          </a>
+            sokaglobal.org
+          </ExternalLink>
         </p>
       </div>
     </article>
