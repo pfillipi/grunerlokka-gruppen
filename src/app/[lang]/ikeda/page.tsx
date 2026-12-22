@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { hasLocale, htmlLang } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getTribute } from "@/content/tribute";
+import { personName } from "@/lib/format";
 import { pageMetadata, siteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
+import { PresidentPhoto, presidentPhotos } from "@/components/PresidentPhoto";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ikeda">) {
   const { lang } = await params;
@@ -26,6 +28,7 @@ export default async function TributePage({ params }: PageProps<"/[lang]/ikeda">
   const t = getDictionary(lang);
   const tribute = getTribute(lang);
   const [lead, ...sections] = tribute.sections;
+  const name = personName(t.home.ikedaTitle);
 
   return (
     <article>
@@ -34,6 +37,7 @@ export default async function TributePage({ params }: PageProps<"/[lang]/ikeda">
           "@context": "https://schema.org",
           "@type": "Article",
           headline: t.ikeda.tributeTitle,
+          image: `${siteUrl}${presidentPhotos.ikeda.src.src}`,
           description: t.ikeda.tributeDescription,
           inLanguage: htmlLang[lang],
           mainEntityOfPage: `${siteUrl}/${lang}/ikeda`,
@@ -55,14 +59,17 @@ export default async function TributePage({ params }: PageProps<"/[lang]/ikeda">
       />
 
       <header className="border-line bg-sand border-b">
-        <div className="mx-auto max-w-3xl px-5 pt-14 pb-12 sm:pt-20">
-          <p className="text-accent text-sm font-medium tracking-[0.2em] uppercase">
-            {t.nav.ikeda}
-          </p>
-          <h1 className="mt-3 font-serif text-4xl leading-tight font-semibold text-balance sm:text-6xl">
-            {t.ikeda.tributeTitle}
-          </h1>
-          <p className="text-ink-soft mt-5 text-lg italic">{tribute.subtitle}</p>
+        <div className="mx-auto flex max-w-3xl flex-col gap-8 px-5 pt-14 pb-12 sm:flex-row-reverse sm:items-center sm:justify-between sm:pt-20">
+          <PresidentPhoto president="ikeda" name={name} preload className="w-40 shrink-0 sm:w-52" />
+          <div>
+            <p className="text-accent text-sm font-medium tracking-[0.2em] uppercase">
+              {t.nav.ikeda}
+            </p>
+            <h1 className="mt-3 font-serif text-4xl leading-tight font-semibold text-balance sm:text-6xl">
+              {t.ikeda.tributeTitle}
+            </h1>
+            <p className="text-ink-soft mt-5 text-lg italic">{tribute.subtitle}</p>
+          </div>
         </div>
       </header>
 

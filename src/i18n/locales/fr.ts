@@ -2,9 +2,9 @@ import type { Dictionary } from "./no";
 
 const fr: Dictionary = {
   siteName: "Groupe Grünerløkka",
-  siteTagline: "Le bouddhisme de Nichiren de la Soka Gakkai – Grünerløkka, Oslo",
+  siteTagline: "Le bouddhisme de Nichiren de la SGI – Grünerløkka, Oslo",
   siteDescription:
-    "Le Groupe Grünerløkka est un groupe de la SGI Norvège qui pratique le bouddhisme de Nichiren de la Soka Gakkai à Oslo. Retrouvez nos réunions, les nouvelles pour les membres, un hommage à Daisaku Ikeda et la chronologie de sa vie.",
+    "Le Groupe Grünerløkka est un groupe d'Oslo qui pratique le bouddhisme de Nichiren de la SGI. Retrouvez nos réunions, les nouvelles pour les membres, un hommage à Daisaku Ikeda et la chronologie de sa vie.",
   skipToContent: "Aller au contenu",
   menu: "Menu",
   close: "Fermer",
@@ -24,7 +24,7 @@ const fr: Dictionary = {
   home: {
     eyebrow: "Grünerløkka · Oslo",
     title: "Une communauté d'espoir, de dialogue et d'épanouissement humain",
-    lead: "Nous sommes un groupe de la SGI Norvège à Grünerløkka, Oslo, et nous pratiquons le bouddhisme de Nichiren de la Soka Gakkai. Nous nous retrouvons pour réciter ensemble, étudier et nous encourager mutuellement – et toute personne curieuse est la bienvenue.",
+    lead: "Nous sommes un groupe de Grünerløkka, à Oslo, qui pratique le bouddhisme de Nichiren de la SGI. Nous nous retrouvons pour réciter ensemble, étudier et nous encourager mutuellement – et toute personne curieuse est la bienvenue.",
     ctaMeetings: "Voir les prochaines réunions",
     ctaContact: "Nous contacter",
     upcoming: "Prochaines réunions",
@@ -158,8 +158,7 @@ const fr: Dictionary = {
     source: "Source et lectures complémentaires (en anglais) :",
   },
   footer: {
-    about:
-      "Un groupe de la SGI Norvège qui pratique le bouddhisme de Nichiren de la Soka Gakkai à Grünerløkka, Oslo.",
+    about: "Un groupe de Grünerløkka, à Oslo, qui pratique le bouddhisme de Nichiren de la SGI.",
     note: "Ceci est le site d'un groupe local, et non le site officiel de la SGI Norvège.",
   },
   notFound: {
