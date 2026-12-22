@@ -2,9 +2,9 @@ import type { Dictionary } from "./no";
 
 const de: Dictionary = {
   siteName: "Grünerløkka-Gruppe",
-  siteTagline: "Nichiren-Buddhismus der Soka Gakkai – Grünerløkka, Oslo",
+  siteTagline: "Nichiren-Buddhismus der SGI – Grünerløkka, Oslo",
   siteDescription:
-    "Die Grünerløkka-Gruppe ist eine Gruppe der SGI Norwegen und praktiziert in Oslo den Nichiren-Buddhismus der Soka Gakkai. Hier finden Sie unsere Treffen, Neuigkeiten für Mitglieder, eine Würdigung Daisaku Ikedas und eine Chronik seines Lebens.",
+    "Die Grünerløkka-Gruppe ist eine Gruppe in Oslo, die den Nichiren-Buddhismus der SGI praktiziert. Hier finden Sie unsere Treffen, Neuigkeiten für Mitglieder, eine Würdigung Daisaku Ikedas und eine Chronik seines Lebens.",
   skipToContent: "Zum Inhalt springen",
   menu: "Menü",
   close: "Schließen",
@@ -24,7 +24,7 @@ const de: Dictionary = {
   home: {
     eyebrow: "Grünerløkka · Oslo",
     title: "Eine Gemeinschaft für Hoffnung, Dialog und menschliches Wachstum",
-    lead: "Wir sind eine Gruppe der SGI Norwegen in Grünerløkka, Oslo, und praktizieren den Nichiren-Buddhismus der Soka Gakkai. Wir treffen uns, um gemeinsam zu chanten, zu studieren und einander zu ermutigen – und alle, die neugierig sind, sind herzlich willkommen.",
+    lead: "Wir sind eine Gruppe in Grünerløkka, Oslo, die den Nichiren-Buddhismus der SGI praktiziert. Wir treffen uns, um gemeinsam zu chanten, zu studieren und einander zu ermutigen – und alle, die neugierig sind, sind herzlich willkommen.",
     ctaMeetings: "Kommende Treffen ansehen",
     ctaContact: "Kontakt aufnehmen",
     upcoming: "Kommende Treffen",
@@ -158,8 +158,7 @@ const de: Dictionary = {
     source: "Quelle und weiterführende Lektüre (auf Englisch):",
   },
   footer: {
-    about:
-      "Eine Gruppe der SGI Norwegen, die in Grünerløkka, Oslo, den Nichiren-Buddhismus der Soka Gakkai praktiziert.",
+    about: "Eine Gruppe in Grünerløkka, Oslo, die den Nichiren-Buddhismus der SGI praktiziert.",
     note: "Dies ist die Website einer lokalen Gruppe, nicht die offizielle Website der SGI Norwegen.",
   },
   notFound: {

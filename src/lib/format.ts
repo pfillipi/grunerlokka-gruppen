@@ -76,3 +76,8 @@ export function formatDecade(decade: number, locale: Locale) {
       return `${decade}s`;
   }
 }
+
+/** "Daisaku Ikeda (1928–2023)" → "Daisaku Ikeda", also with the full-width brackets of Japanese and Chinese. */
+export function personName(nameWithYears: string) {
+  return nameWithYears.replace(/\s*[(（].*$/, "");
+}
