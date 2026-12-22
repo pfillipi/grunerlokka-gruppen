@@ -3,8 +3,11 @@ import { notFound } from "next/navigation";
 import { hasLocale, htmlLang, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { articleInfo, articleSlugs, getArticle, isArticleSlug } from "@/content/articles";
+import { personName } from "@/lib/format";
 import { pageMetadata, siteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
+import { PresidentPhoto, presidentPhotos } from "@/components/PresidentPhoto";
+import { ExternalLink } from "@/components/ExternalLink";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => articleSlugs.map((slug) => ({ lang, slug })));
@@ -34,10 +37,14 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/soka-ga
 
   // The three presidents, for the links at the bottom of each page.
   const presidents = [
-    { href: `/${lang}/soka-gakkai/makiguchi`, label: getArticle("makiguchi", lang).menuLabel },
-    { href: `/${lang}/soka-gakkai/toda`, label: getArticle("toda", lang).menuLabel },
-    { href: `/${lang}/ikeda`, label: "Daisaku Ikeda" },
-  ];
+    {
+      id: "makiguchi",
+      href: `/${lang}/soka-gakkai/makiguchi`,
+      label: getArticle("makiguchi", lang).menuLabel,
+    },
+    { id: "toda", href: `/${lang}/soka-gakkai/toda`, label: getArticle("toda", lang).menuLabel },
+    { id: "ikeda", href: `/${lang}/ikeda`, label: personName(t.home.ikedaTitle) },
+  ] as const;
 
   return (
     <article>
@@ -47,6 +54,9 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/soka-ga
           "@type": "Article",
           headline: article.title,
           description: article.description,
+          ...(slug !== "founding-presidents" && {
+            image: `${siteUrl}${presidentPhotos[slug].src.src}`,
+          }),
           inLanguage: htmlLang[lang],
           mainEntityOfPage: `${siteUrl}/${lang}/soka-gakkai/${slug}`,
           author: { "@type": "Organization", name: t.siteName },
@@ -67,14 +77,24 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/soka-ga
       />
 
       <header className="border-line bg-sand border-b">
-        <div className="mx-auto max-w-3xl px-5 pt-14 pb-12 sm:pt-20">
-          <p className="text-accent text-sm font-medium tracking-[0.2em] uppercase">
-            {slug === "founding-presidents" ? t.nav.about : t.nav.presidents}
-          </p>
-          <h1 className="mt-3 font-serif text-4xl leading-tight font-semibold text-balance sm:text-6xl">
-            {article.title}
-          </h1>
-          <p className="text-ink-soft mt-5 text-lg italic">{article.description}</p>
+        <div className="mx-auto flex max-w-3xl flex-col gap-8 px-5 pt-14 pb-12 sm:flex-row-reverse sm:items-center sm:justify-between sm:pt-20">
+          {slug !== "founding-presidents" && (
+            <PresidentPhoto
+              president={slug}
+              name={article.menuLabel}
+              preload
+              className="w-40 shrink-0 sm:w-52"
+            />
+          )}
+          <div>
+            <p className="text-accent text-sm font-medium tracking-[0.2em] uppercase">
+              {slug === "founding-presidents" ? t.nav.about : t.nav.presidents}
+            </p>
+            <h1 className="mt-3 font-serif text-4xl leading-tight font-semibold text-balance sm:text-6xl">
+              {article.title}
+            </h1>
+            <p className="text-ink-soft mt-5 text-lg italic">{article.description}</p>
+          </div>
         </div>
       </header>
 
@@ -95,6 +115,24 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/soka-ga
                 ),
               )}
             </div>
+            {slug === "founding-presidents" && i === 0 && (
+              <ul className="mt-10 grid grid-cols-3 gap-3 sm:gap-6">
+                {presidents.map((p) => (
+                  <li key={p.id}>
+                    <Link href={p.href} className="group block text-center">
+                      <PresidentPhoto
+                        president={p.id}
+                        name=""
+                        className="mx-auto w-full max-w-52"
+                      />
+                      <span className="group-hover:text-accent mt-3 block text-sm font-medium sm:text-base">
+                        {p.label}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         ))}
 
@@ -127,14 +165,15 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/soka-ga
 
         <p className="text-ink-soft mt-8 text-sm">
           {t.sokaGakkai.source}{" "}
-          <a
+          <ExternalLink
             href={info.source}
-            className="hover:text-accent underline underline-offset-4"
-            target="_blank"
-            rel="noopener noreferrer"
+            title={article.title}
+            text={t.links.sokaGlobal}
+            site="sokaglobal.org"
+            newTab={t.links.newTab}
           >
-            sokaglobal.org <span aria-hidden="true">↗</span>
-          </a>
+            sokaglobal.org
+          </ExternalLink>
         </p>
       </div>
     </article>

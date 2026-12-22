@@ -2,9 +2,9 @@ import type { Dictionary } from "./no";
 
 const sv: Dictionary = {
   siteName: "Grünerløkka-gruppen",
-  siteTagline: "Soka Gakkais Nichirenbuddhism – Grünerløkka, Oslo",
+  siteTagline: "SGI:s Nichirenbuddhism – Grünerløkka, Oslo",
   siteDescription:
-    "Grünerløkka-gruppen är en grupp i SGI Norge som utövar Soka Gakkais Nichirenbuddhism i Oslo. Här hittar du våra möten, nyheter för medlemmar, en hyllning till Daisaku Ikeda och en tidslinje över hans liv.",
+    "Grünerløkka-gruppen är en grupp i Oslo som utövar SGI:s Nichirenbuddhism. Här hittar du våra möten, nyheter för medlemmar, en hyllning till Daisaku Ikeda och en tidslinje över hans liv.",
   skipToContent: "Hoppa till innehållet",
   menu: "Meny",
   close: "Stäng",
@@ -24,7 +24,7 @@ const sv: Dictionary = {
   home: {
     eyebrow: "Grünerløkka · Oslo",
     title: "En gemenskap för hopp, dialog och mänsklig utveckling",
-    lead: "Vi är en grupp i SGI Norge på Grünerløkka i Oslo, och vi utövar Soka Gakkais Nichirenbuddhism. Vi träffas för att chanta tillsammans, studera och uppmuntra varandra – och alla som är nyfikna är hjärtligt välkomna.",
+    lead: "Vi är en grupp på Grünerløkka i Oslo som utövar SGI:s Nichirenbuddhism. Vi träffas för att chanta tillsammans, studera och uppmuntra varandra – och alla som är nyfikna är hjärtligt välkomna.",
     ctaMeetings: "Se kommande möten",
     ctaContact: "Kontakta oss",
     upcoming: "Kommande möten",
@@ -144,11 +144,17 @@ const sv: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "Öppnas i en ny flik",
+    map: "Se kartan och hitta vägen.",
+    sokaGlobal: "SGI:s egen sida om ämnet, på engelska.",
+    timeline: "Den ursprungliga tidslinjen över Daisaku Ikedas liv, på engelska.",
+  },
   sokaGakkai: {
     source: "Källa och mer läsning (på engelska):",
   },
   footer: {
-    about: "En grupp i SGI Norge som utövar Soka Gakkais Nichirenbuddhism på Grünerløkka i Oslo.",
+    about: "En grupp på Grünerløkka i Oslo som utövar SGI:s Nichirenbuddhism.",
     note: "Det här är en lokal grupps webbplats, inte SGI Norges officiella webbplats.",
   },
   notFound: {

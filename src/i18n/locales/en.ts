@@ -2,9 +2,9 @@ import type { Dictionary } from "./no";
 
 const en: Dictionary = {
   siteName: "Grünerløkka Group",
-  siteTagline: "Nichiren Buddhism of the Soka Gakkai – Grünerløkka, Oslo",
+  siteTagline: "Nichiren Buddhism of the SGI – Grünerløkka, Oslo",
   siteDescription:
-    "The Grünerløkka Group is a group of SGI Norway, practising the Nichiren Buddhism of the Soka Gakkai in Oslo. Find our meetings, news for members, a tribute to Daisaku Ikeda and a timeline of his life.",
+    "The Grünerløkka Group is a group in Oslo that practises the Nichiren Buddhism of the SGI. Find our meetings, news for members, a tribute to Daisaku Ikeda and a timeline of his life.",
   skipToContent: "Skip to content",
   menu: "Menu",
   close: "Close",
@@ -24,7 +24,7 @@ const en: Dictionary = {
   home: {
     eyebrow: "Grünerløkka · Oslo",
     title: "A community of hope, dialogue and human growth",
-    lead: "We are a group of SGI Norway in Grünerløkka, Oslo, practising the Nichiren Buddhism of the Soka Gakkai. We meet to chant together, study and encourage one another – and anyone who is curious is warmly welcome.",
+    lead: "We are a group in Grünerløkka, Oslo, that practises the Nichiren Buddhism of the SGI. We meet to chant together, study and encourage one another – and anyone who is curious is warmly welcome.",
     ctaMeetings: "See upcoming meetings",
     ctaContact: "Get in touch",
     upcoming: "Upcoming meetings",
@@ -146,12 +146,17 @@ const en: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "Opens in a new tab",
+    map: "See the map and get directions.",
+    sokaGlobal: "SGI's own page on this topic.",
+    timeline: "The original timeline of Daisaku Ikeda's life.",
+  },
   sokaGakkai: {
     source: "Source and further reading:",
   },
   footer: {
-    about:
-      "A group of SGI Norway, practising the Nichiren Buddhism of the Soka Gakkai in Grünerløkka, Oslo.",
+    about: "A group in Grünerløkka, Oslo, that practises the Nichiren Buddhism of the SGI.",
     note: "This is the website of a local group, not the official website of SGI Norway.",
   },
   notFound: {

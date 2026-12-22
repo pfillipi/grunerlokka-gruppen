@@ -6,6 +6,7 @@ import { HQ_ADDRESS, HQ_NAME, regularSchedule } from "@/content/meetings";
 import { formatDate } from "@/lib/format";
 import { pageMetadata, siteUrl } from "@/lib/site";
 import { MeetingCard } from "@/components/MeetingCard";
+import { MapLink } from "@/components/MapLink";
 import { PageHeader } from "@/components/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -81,7 +82,8 @@ export default async function MeetingsPage({ params }: PageProps<"/[lang]/meetin
           </dl>
           <p className="mt-5 text-sm">
             <span aria-hidden>📍 </span>
-            {pick(HQ_NAME, lang)}, {HQ_ADDRESS}
+            {pick(HQ_NAME, lang)},{" "}
+            <MapLink venue={pick(HQ_NAME, lang)} address={HQ_ADDRESS} t={t} />
           </p>
         </div>
       </section>

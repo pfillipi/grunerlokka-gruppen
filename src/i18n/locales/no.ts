@@ -1,8 +1,8 @@
 const no = {
   siteName: "Grünerløkka-gruppen",
-  siteTagline: "Nichiren-buddhismen i Soka Gakkai – Grünerløkka, Oslo",
+  siteTagline: "Nichiren-buddhismen i SGI – Grünerløkka, Oslo",
   siteDescription:
-    "Grünerløkka-gruppen er en gruppe i SGI-Norge, og vi praktiserer Nichiren-buddhismen i Soka Gakkai i Oslo. Her finner du møter, nyheter for medlemmer, en hyllest til Daisaku Ikeda og hans livs tidslinje.",
+    "Grünerløkka-gruppen er en gruppe i Oslo som praktiserer Nichiren-buddhismen i SGI. Her finner du møter, nyheter for medlemmer, en hyllest til Daisaku Ikeda og hans livs tidslinje.",
   skipToContent: "Hopp til innholdet",
   menu: "Meny",
   close: "Lukk",
@@ -22,7 +22,7 @@ const no = {
   home: {
     eyebrow: "Grünerløkka · Oslo",
     title: "Et fellesskap for håp, dialog og menneskelig vekst",
-    lead: "Vi er en gruppe i SGI-Norge på Grünerløkka i Oslo, og vi praktiserer Nichiren-buddhismen i Soka Gakkai. Vi møtes for å sjante sammen, studere og oppmuntre hverandre – og alle som er nysgjerrige, er hjertelig velkommen.",
+    lead: "Vi er en gruppe på Grünerløkka i Oslo som praktiserer Nichiren-buddhismen i SGI. Vi møtes for å sjante sammen, studere og oppmuntre hverandre – og alle som er nysgjerrige, er hjertelig velkommen.",
     ctaMeetings: "Se kommende møter",
     ctaContact: "Ta kontakt",
     upcoming: "Kommende møter",
@@ -143,12 +143,17 @@ const no = {
       },
     ],
   },
+  links: {
+    newTab: "Åpnes i ny fane",
+    map: "Se kartet og finn veien.",
+    sokaGlobal: "SGIs egen side om temaet, på engelsk.",
+    timeline: "Den originale tidslinjen over Daisaku Ikedas liv, på engelsk.",
+  },
   sokaGakkai: {
     source: "Kilde og mer å lese (på engelsk):",
   },
   footer: {
-    about:
-      "En gruppe i SGI-Norge. Vi praktiserer Nichiren-buddhismen i Soka Gakkai på Grünerløkka i Oslo.",
+    about: "En gruppe på Grünerløkka i Oslo som praktiserer Nichiren-buddhismen i SGI.",
     note: "Dette er nettstedet til en lokal gruppe, ikke SGI-Norges offisielle nettsted.",
   },
   notFound: {

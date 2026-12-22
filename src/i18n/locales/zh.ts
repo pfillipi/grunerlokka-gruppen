@@ -2,9 +2,9 @@ import type { Dictionary } from "./no";
 
 const zh: Dictionary = {
   siteName: "格吕内尔洛卡小组",
-  siteTagline: "创价学会的日莲佛法 · 奥斯陆格吕内尔洛卡",
+  siteTagline: "SGI的日莲佛法 · 奥斯陆格吕内尔洛卡",
   siteDescription:
-    "格吕内尔洛卡小组是SGI挪威的一个小组，在奥斯陆实践创价学会的日莲佛法。在这里可以看到我们的聚会信息、给成员的消息、对池田大作的追思，以及他的生平年表。",
+    "格吕内尔洛卡小组是奥斯陆一个实践SGI日莲佛法的小组。在这里可以看到我们的聚会信息、给成员的消息、对池田大作的追思，以及他的生平年表。",
   skipToContent: "跳到正文",
   menu: "菜单",
   close: "关闭",
@@ -24,7 +24,7 @@ const zh: Dictionary = {
   home: {
     eyebrow: "格吕内尔洛卡 · 奥斯陆",
     title: "一个充满希望、对话与人性成长的团体",
-    lead: "我们是SGI挪威在奥斯陆格吕内尔洛卡的一个小组，实践创价学会的日莲佛法。我们一起唱题、学习、互相鼓励。欢迎所有感兴趣的朋友。",
+    lead: "我们是奥斯陆格吕内尔洛卡一个实践SGI日莲佛法的小组。我们一起唱题、学习、互相鼓励。欢迎所有感兴趣的朋友。",
     ctaMeetings: "查看近期聚会",
     ctaContact: "联系我们",
     upcoming: "近期聚会",
@@ -138,11 +138,17 @@ const zh: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "在新标签页中打开",
+    map: "查看地图和路线。",
+    sokaGlobal: "SGI官方网站上的相关页面（英文）。",
+    timeline: "池田大作生平年表的原始页面（英文）。",
+  },
   sokaGakkai: {
     source: "资料来源及延伸阅读（英文）：",
   },
   footer: {
-    about: "SGI挪威的一个小组，在奥斯陆格吕内尔洛卡实践创价学会的日莲佛法。",
+    about: "奥斯陆格吕内尔洛卡一个实践SGI日莲佛法的小组。",
     note: "这是一个地区小组的网站，不是SGI挪威的官方网站。",
   },
   notFound: {

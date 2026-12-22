@@ -2,9 +2,9 @@ import type { Dictionary } from "./no";
 
 const pt: Dictionary = {
   siteName: "Grupo Grünerløkka",
-  siteTagline: "Budismo Nichiren da Soka Gakkai – Grünerløkka, Oslo",
+  siteTagline: "Budismo Nichiren da SGI – Grünerløkka, Oslo",
   siteDescription:
-    "O Grupo Grünerløkka é um grupo da SGI da Noruega que pratica o Budismo Nichiren da Soka Gakkai em Oslo. Aqui você encontra as reuniões, notícias para os membros, uma homenagem a Daisaku Ikeda e a linha do tempo da sua vida.",
+    "O Grupo Grünerløkka é um grupo em Oslo que pratica o Budismo Nichiren da SGI. Aqui você encontra as reuniões, notícias para os membros, uma homenagem a Daisaku Ikeda e a linha do tempo da sua vida.",
   skipToContent: "Pular para o conteúdo",
   menu: "Menu",
   close: "Fechar",
@@ -24,7 +24,7 @@ const pt: Dictionary = {
   home: {
     eyebrow: "Grünerløkka · Oslo",
     title: "Uma comunidade de esperança, diálogo e crescimento humano",
-    lead: "Somos um grupo da SGI da Noruega em Grünerløkka, Oslo, e praticamos o Budismo Nichiren da Soka Gakkai. Nos reunimos para recitar juntos, estudar e encorajar uns aos outros – e todos os curiosos são muito bem-vindos.",
+    lead: "Somos um grupo em Grünerløkka, Oslo, que pratica o Budismo Nichiren da SGI. Nos reunimos para recitar juntos, estudar e encorajar uns aos outros – e todos os curiosos são muito bem-vindos.",
     ctaMeetings: "Ver as próximas reuniões",
     ctaContact: "Entre em contato",
     upcoming: "Próximas reuniões",
@@ -146,12 +146,17 @@ const pt: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "Abre em uma nova aba",
+    map: "Veja o mapa e como chegar.",
+    sokaGlobal: "A página da própria SGI sobre o tema, em inglês.",
+    timeline: "A cronologia original da vida de Daisaku Ikeda, em inglês.",
+  },
   sokaGakkai: {
     source: "Fonte e leitura complementar (em inglês):",
   },
   footer: {
-    about:
-      "Um grupo da SGI da Noruega que pratica o Budismo Nichiren da Soka Gakkai em Grünerløkka, Oslo.",
+    about: "Um grupo em Grünerløkka, Oslo, que pratica o Budismo Nichiren da SGI.",
     note: "Este é o site de um grupo local, não o site oficial da SGI da Noruega.",
   },
   notFound: {
