@@ -142,6 +142,12 @@ const ko: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "새 탭에서 열립니다",
+    map: "지도와 길찾기를 볼 수 있습니다.",
+    sokaGlobal: "이 주제에 관한 SGI 공식 페이지(영어).",
+    timeline: "이케다 다이사쿠의 생애를 담은 원본 연표(영어).",
+  },
   sokaGakkai: {
     source: "출처 및 더 읽을거리(영어):",
   },

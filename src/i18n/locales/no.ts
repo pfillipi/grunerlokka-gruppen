@@ -143,6 +143,12 @@ const no = {
       },
     ],
   },
+  links: {
+    newTab: "Åpnes i ny fane",
+    map: "Se kartet og finn veien.",
+    sokaGlobal: "SGIs egen side om temaet, på engelsk.",
+    timeline: "Den originale tidslinjen over Daisaku Ikedas liv, på engelsk.",
+  },
   sokaGakkai: {
     source: "Kilde og mer å lese (på engelsk):",
   },

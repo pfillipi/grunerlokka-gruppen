@@ -146,6 +146,12 @@ const en: Dictionary = {
       },
     ],
   },
+  links: {
+    newTab: "Opens in a new tab",
+    map: "See the map and get directions.",
+    sokaGlobal: "SGI's own page on this topic.",
+    timeline: "The original timeline of Daisaku Ikeda's life.",
+  },
   sokaGakkai: {
     source: "Source and further reading:",
   },
